@@ -704,5 +704,12 @@
     }
    ]
   }
+ ],
+ "across_releases": [
+  {
+   "path": "variables.txt",
+   "variables": 30,
+   "tokens": 1355
+  }
  ]
 }
