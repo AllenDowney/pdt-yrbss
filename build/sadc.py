@@ -1,30 +1,18 @@
-"""Read CDC's SADC (combined datasets) SAS programs and fixed-width data.
+"""Read CDC's SADC (combined datasets) SAS programs.
 
     layout(input_sas)   -> {name: Column}      positions, $ flag and label, from the SAS input program
     formats(formats_sas, input_sas) -> {name: [(code, label)]}   value labels, from the formats program
-    read(dat, input_sas, names) -> raw frame for pdt.data (STANDARD.md §8)
 
-The data file is ASCII, one record per line, laid out by the input program's column
-ranges (`q26 $ 281-281`, `weight 125-134`). In the raw frame:
-- a character (`$`) column keeps its text exactly, blanks included: CDC's formats label
-  " " as "Missing", so " " is a code, as published;
-- a numeric column holds int or float; SAS's missing value "." (and a blank field,
-  which SAS also reads as missing) becomes `Code(".")`, as `pdt.readers.read_sas` does.
-
-This is the dataset's own reader (STANDARD.md §8: "each dataset supplies only a reader
-for the publisher's format"); `pdt.readers` has none for a SAS input program.
+The data file itself is read by the shared reader, `pdt.readers.read_sas_input`: a `$`
+column keeps its text, blanks included (CDC's formats label " " as "Missing"), and a
+numeric "." or blank becomes `Code(".")`.
 """
 
 import re
 from dataclasses import dataclass
 
-import pandas as pd
-
-try:
-    from pdt.data import Code
-except ImportError:                      # the build runs without the library on the path
-    class Code(str):
-        pass
+from pdt.data import Code  # noqa: F401  (re-exported for the build)
+from pdt.readers import parse_sas_input, read_sas_input
 
 
 @dataclass
@@ -45,14 +33,8 @@ def _block(text, keyword):
 
 
 def layout(input_sas):
-    text = open(input_sas, encoding="latin-1").read()
-    cols = {}
-    for m in re.finditer(r"^(\w+)\s+(\$)?\s*(\d+)-(\d+)\s*$", _block(text, "input"), re.M):
-        cols[m.group(1)] = Column(m.group(1), bool(m.group(2)), int(m.group(3)) - 1, int(m.group(4)))
-    for m in re.finditer(r'^(\w+)="([^"]*)"\s*$', _block(text, "label"), re.M):
-        if m.group(1) in cols:
-            cols[m.group(1)].label = m.group(2)
-    return cols
+    return {name: Column(name, is_text, start, end, label)
+            for name, (start, end, is_text, label) in parse_sas_input(input_sas).items()}
 
 
 VALUE = re.compile(r'^\s*("([^"]*)"|\.|-?\d+(?:\.\d+)?|other)\s*=\s*"([^"]*)"\s*;?\s*$')
@@ -88,28 +70,6 @@ def formats(formats_sas, input_sas):
     return assigned
 
 
-def _number(text):
-    try:
-        return int(text)
-    except ValueError:
-        return float(text)
-
-
 def read(dat, input_sas, names):
-    """The data file as a raw frame with the columns asked for (names as in the input program)."""
-    cols = layout(input_sas)
-    missing = [n for n in names if n not in cols]
-    if missing:
-        raise KeyError(f"{input_sas}: no column(s) {missing}")
-    specs = [cols[n] for n in names]
-    frame = pd.read_fwf(dat, colspecs=[(c.start, c.end) for c in specs], names=list(names), dtype=str,
-                        header=None, encoding="latin-1", keep_default_na=False, delimiter="\n")
-    out = {}
-    for c in specs:
-        cells = frame[c.name].tolist()
-        if c.char:
-            out[c.name] = pd.Series(cells, dtype=object)
-        else:
-            out[c.name] = pd.Series([Code(".") if s.strip() in ("", ".") else _number(s.strip()) for s in cells],
-                                    dtype=object)
-    return pd.DataFrame(out)
+    """The data file as a raw frame with the columns asked for (pdt.readers.read_sas_input)."""
+    return read_sas_input(dat, input_sas, list(names))
