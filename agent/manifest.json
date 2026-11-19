@@ -1,0 +1,708 @@
+{
+ "pdt_version": "0.1.0",
+ "inputs_sha256": "b188682ad65fb0989c9f4e4cf09f8782fa6b75cb8126de07edd9a527d75b0e65",
+ "dataset": "yrbss",
+ "max_tokens": 20000,
+ "shards": [
+  {
+   "kind": "table",
+   "title": "Release sadc-2023, table national",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "table": "national"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 29,
+   "files": [
+    {
+     "path": "shards/table/sadc-2023-national.jsonl",
+     "form": "jsonl",
+     "variables": 29,
+     "tokens": 8764
+    },
+    {
+     "path": "shards/table/sadc-2023-national.txt",
+     "form": "txt",
+     "variables": 29,
+     "tokens": 1280
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Release sadc-2021, table national",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/sadc-2021/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2021",
+    "table": "national"
+   },
+   "releases": [
+    "sadc-2021"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 29,
+   "files": [
+    {
+     "path": "shards/table/sadc-2021-national.jsonl",
+     "form": "jsonl",
+     "variables": 29,
+     "tokens": 8799
+    },
+    {
+     "path": "shards/table/sadc-2021-national.txt",
+     "form": "txt",
+     "variables": 29,
+     "tokens": 1335
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Sample Variables",
+   "basis": "members of group sadc-2023.sample (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.sample"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 4,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-sample.jsonl",
+     "form": "jsonl",
+     "variables": 4,
+     "tokens": 746
+    },
+    {
+     "path": "shards/group/sadc-2023-sample.txt",
+     "form": "txt",
+     "variables": 4,
+     "tokens": 274
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Demographic Variables",
+   "basis": "members of group sadc-2023.demographic (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.demographic"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 5,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-demographic.jsonl",
+     "form": "jsonl",
+     "variables": 5,
+     "tokens": 1705
+    },
+    {
+     "path": "shards/group/sadc-2023-demographic.txt",
+     "form": "txt",
+     "variables": 5,
+     "tokens": 349
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: 2023 Questionnaire Variables",
+   "basis": "members of group sadc-2023.questionnaire (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.questionnaire"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 19,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-questionnaire.jsonl",
+     "form": "jsonl",
+     "variables": 19,
+     "tokens": 6482
+    },
+    {
+     "path": "shards/group/sadc-2023-questionnaire.txt",
+     "form": "txt",
+     "variables": 19,
+     "tokens": 946
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Demographics",
+   "basis": "members of group sadc-2023.topic.demographics (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.topic.demographics"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 3,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-topic-demographics.jsonl",
+     "form": "jsonl",
+     "variables": 3,
+     "tokens": 1063
+    },
+    {
+     "path": "shards/group/sadc-2023-topic-demographics.txt",
+     "form": "txt",
+     "variables": 3,
+     "tokens": 223
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Unintentional Injuries and Violence",
+   "basis": "members of group sadc-2023.topic.unintentional-injuries-and-violence (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.topic.unintentional-injuries-and-violence"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 5,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-topic-unintentional-injuries-and-violence.jsonl",
+     "form": "jsonl",
+     "variables": 5,
+     "tokens": 1736
+    },
+    {
+     "path": "shards/group/sadc-2023-topic-unintentional-injuries-and-violence.txt",
+     "form": "txt",
+     "variables": 5,
+     "tokens": 365
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Alcohol and Other Drug Use",
+   "basis": "members of group sadc-2023.topic.alcohol-and-other-drug (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.topic.alcohol-and-other-drug"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 5,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.jsonl",
+     "form": "jsonl",
+     "variables": 5,
+     "tokens": 2049
+    },
+    {
+     "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.txt",
+     "form": "txt",
+     "variables": 5,
+     "tokens": 366
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Sexual Behaviors that Contribute to Unintended Pregnancy and Sexually Transmitted Diseases (STDs), Including Human Immunodeficiency Virus (HIV) Infection",
+   "basis": "members of group sadc-2023.topic.sexual-behaviors-that-contribute (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.topic.sexual-behaviors-that-contribute"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 2,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.jsonl",
+     "form": "jsonl",
+     "variables": 2,
+     "tokens": 811
+    },
+    {
+     "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.txt",
+     "form": "txt",
+     "variables": 2,
+     "tokens": 257
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Physical Inactivity",
+   "basis": "members of group sadc-2023.topic.physical-inactivity (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.topic.physical-inactivity"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 1,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-topic-physical-inactivity.jsonl",
+     "form": "jsonl",
+     "variables": 1,
+     "tokens": 510
+    },
+    {
+     "path": "shards/group/sadc-2023-topic-physical-inactivity.txt",
+     "form": "txt",
+     "variables": 1,
+     "tokens": 171
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Other Topics",
+   "basis": "members of group sadc-2023.topic.other-topics (origin publisher) in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2023.topic.other-topics"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 2,
+   "files": [
+    {
+     "path": "shards/group/sadc-2023-topic-other-topics.jsonl",
+     "form": "jsonl",
+     "variables": 2,
+     "tokens": 806
+    },
+    {
+     "path": "shards/group/sadc-2023-topic-other-topics.txt",
+     "form": "txt",
+     "variables": 2,
+     "tokens": 222
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Sample Variables",
+   "basis": "members of group sadc-2021.sample (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.sample"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-sample.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 120
+    },
+    {
+     "path": "shards/group/sadc-2021-sample.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 140
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Demographic Variables",
+   "basis": "members of group sadc-2021.demographic (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.demographic"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-demographic.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 124
+    },
+    {
+     "path": "shards/group/sadc-2021-demographic.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 144
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: 2021 Questionnaire Variables",
+   "basis": "members of group sadc-2021.questionnaire (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.questionnaire"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-questionnaire.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 127
+    },
+    {
+     "path": "shards/group/sadc-2021-questionnaire.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 146
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Demographics",
+   "basis": "members of group sadc-2021.topic.demographics (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.topic.demographics"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-topic-demographics.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 125
+    },
+    {
+     "path": "shards/group/sadc-2021-topic-demographics.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 145
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Unintentional Injuries and Violence",
+   "basis": "members of group sadc-2021.topic.unintentional-injuries-and-violence (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.topic.unintentional-injuries-and-violence"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-topic-unintentional-injuries-and-violence.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 143
+    },
+    {
+     "path": "shards/group/sadc-2021-topic-unintentional-injuries-and-violence.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 162
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Alcohol and Other Drug Use",
+   "basis": "members of group sadc-2021.topic.alcohol-and-other-drug (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.topic.alcohol-and-other-drug"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-topic-alcohol-and-other-drug.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 134
+    },
+    {
+     "path": "shards/group/sadc-2021-topic-alcohol-and-other-drug.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 153
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Sexual Behaviors that Contribute to Unintended Pregnancy and Sexually Transmitted Diseases (STDs), Including Human Immunodeficiency Virus (HIV) Infection",
+   "basis": "members of group sadc-2021.topic.sexual-behaviors-that-contribute (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.topic.sexual-behaviors-that-contribute"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-topic-sexual-behaviors-that-contribute.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 171
+    },
+    {
+     "path": "shards/group/sadc-2021-topic-sexual-behaviors-that-contribute.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 190
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Physical Inactivity",
+   "basis": "members of group sadc-2021.topic.physical-inactivity (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.topic.physical-inactivity"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-topic-physical-inactivity.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 131
+    },
+    {
+     "path": "shards/group/sadc-2021-topic-physical-inactivity.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 150
+    }
+   ]
+  },
+  {
+   "kind": "group",
+   "title": "section: Other Topics",
+   "basis": "members of group sadc-2021.topic.other-topics (origin publisher) in the current release (sadc-2023)",
+   "full_records": [],
+   "completeness": "complete",
+   "filter": {
+    "release": "sadc-2023",
+    "group": "sadc-2021.topic.other-topics"
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {},
+   "notes": [],
+   "count": 0,
+   "files": [
+    {
+     "path": "shards/group/sadc-2021-topic-other-topics.jsonl",
+     "form": "jsonl",
+     "variables": 0,
+     "tokens": 125
+    },
+    {
+     "path": "shards/group/sadc-2021-topic-other-topics.txt",
+     "form": "txt",
+     "variables": 0,
+     "tokens": 145
+    }
+   ]
+  },
+  {
+   "kind": "scale",
+   "title": "Scale signature: yes_no",
+   "basis": "variables with this scale signature in the current release (sadc-2023)",
+   "full_records": [
+    "metadata/releases/sadc-2023/national/variables.jsonl"
+   ],
+   "completeness": "complete_by_rule",
+   "filter": {
+    "release": "sadc-2023",
+    "derived": {
+     "scale_signature": "yes_no"
+    }
+   },
+   "releases": [
+    "sadc-2023"
+   ],
+   "n_in_scope": 29,
+   "rule_versions": {
+    "scale_signature_from_valid_labels": "0.2"
+   },
+   "notes": [],
+   "count": 4,
+   "files": [
+    {
+     "path": "shards/scale/yes-no.jsonl",
+     "form": "jsonl",
+     "variables": 4,
+     "tokens": 1317
+    },
+    {
+     "path": "shards/scale/yes-no.txt",
+     "form": "txt",
+     "variables": 4,
+     "tokens": 314
+    }
+   ]
+  }
+ ]
+}

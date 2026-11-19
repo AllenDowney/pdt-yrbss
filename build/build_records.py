@@ -1,138 +1,539 @@
-"""Build the Youth Risk Behavior Surveillance System (YRBSS) combined high school datasets metadata records from the publisher's documentation and the data file.
+"""Build the YRBSS combined-datasets records from CDC's documentation and the data files.
 
 Usage:
-    python build/build_records.py
+    python build/build_records.py        (make build; needs the PublicDataToolkit library)
 
-Reads build/slice.yaml and the sources in data/raw/ (sources.yaml). Writes
-metadata/releases/<release>/variables.jsonl and build/report.md.
+Reads build/slice.yaml and the sources in data/raw/ (sources.yaml). Writes, for each
+release, metadata/releases/<release>/national/variables.jsonl, and metadata/groups.jsonl,
+links.jsonl, histories.jsonl, derived/scale_signature.jsonl and build/report.md.
 
-Where each field comes from (keep this list current; STANDARD.md §3):
-- label, question text, codes and labels, availability: TODO, the documentation
-- which codes occur, availability counts: the data file
-- measure: build/slice.yaml (hand)
-- missing types, storage type: rules in this file, each named and versioned
+Where each field comes from (STANDARD.md §3):
+- label, storage type: the release's SAS input program (labels; `$` = text)
+- values: the release's SAS formats program, in its order. The qn variables have no
+  format; their codes 1 and 2 come from the combined datasets guide's description
+- missing types: the single-year national Data User's Guide (Data Edits) and the
+  combined datasets guide (earlier years "will have more missing data")
+- question text, by year: the Questionnaire Content 1991-2023 document. The row whose
+  column for the release's year names the variable is the publisher's; further rows
+  the combined file folds in are named in build/slice.yaml (hand) and checked against the data
+- availability: the years of those rows; for variables without question text, the data
+- description, notes: the combined datasets guide (sample variables; Appendix C for qn)
+- measure, variable_type: build/slice.yaml (hand)
 
-To fill in parse_documentation() and read_data(), use the skill for the source
-format in PublicDataToolkit/skills/, and follow
-PublicDataToolkit/instructions/03-parse-documentation.md to 05-availability.md.
-The data checks below (C3-C5) run here until `pdt check` runs them.
+Checks against the data (C3-C5, C12) and between the documents are in build/report.md.
 """
 
 import json
+import re
+import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import content  # noqa: E402
+import sadc  # noqa: E402
+
+try:
+    from pdt.derived import scale_signatures
+except ImportError:
+    sys.exit("Needs the PublicDataToolkit library on PYTHONPATH (make build sets it).")
+
 META = ROOT / "metadata"
 DATASET = "yrbss"
+CONTENT = "yrbs-content-1991-2023"
+STANDARD_PART = "Standard and National High School Questionnaire Content"
+BASE = "sadc-2023"                       # slice.yaml's facts are keyed by this release's names
 
-RULE_VERSION = "0.1"
-
-
-# ---------------------------------------------------------------- inputs
-
-def load_slice():
-    return yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
-
-
-def parse_documentation(names):
-    """Return {name: entry} for the wanted names, from the documentation in data/raw/.
-
-    Probe the source first (skills/from-*/SKILL.md). Strip layout, never content:
-    page-break headers, running headers, line breaks from page width.
-    """
-    raise NotImplementedError("write the parser for this dataset's documentation")
+RULES = {
+    "missing": ("yrbs_missing_types", "0.1"),
+    "links": ("yrbs_links_from_content", "0.1"),
+    "same_name": ("sadc_same_name", "0.1"),
+    "history": ("yrbs_history_from_content", "0.1"),
+}
 
 
-def read_data(names):
-    """Return (all column names, {name: {code: count}}, {name: {wave: n}}) from the data file.
-
-    Keep the publisher's missing tokens (Stata: convert_missing=True; see
-    skills/from-data-labels/SKILL.md).
-    """
-    raise NotImplementedError("write the reader for this dataset's data file")
-
-
-# ---------------------------------------------------------------- build
-
-def build_variable(name, spec, entry, release):
-    """One record (STANDARD.md §4). Every field not from the record's source gets its origin."""
-    record = {"dataset": DATASET, "release": release, "name": name}
-    # record["label"] = ...; record["questions"] = [...]; record["values"] = [...]
-    # record["availability"] = [{"wave": ...}, ...]
-    if spec.get("measure"):
-        record["measure"] = spec["measure"]
-    record["provenance"] = {
-        "record": {"origin": "publisher", "source": "TODO"},
-        "fields": {"measure": {"origin": "hand", "author": "TODO", "date": "TODO"}} if spec.get("measure") else {},
-    }
-    return record
-
-
-# ---------------------------------------------------------------- checks against the data
-
-def check_coverage(documented, columns):
-    """C3: names in the data without documentation, and the other way, compared case-insensitively."""
-    doc = {n.upper() for n in documented}
-    data = {n.upper() for n in columns}
-    return sorted(data - doc), sorted(doc - data)
-
-
-def check_codes(record, occurring):
-    """C4: codes that occur in the data but aren't in the record's values."""
-    listed = {str(v["code"]) for v in record.get("values", [])}
-    return sorted((c, n) for c, n in occurring.items() if str(c) not in listed)
-
-
-def check_availability(record, counts):
-    """C5: waves in availability with no data, and waves with data not in availability."""
-    recorded = {a["wave"] for a in record.get("availability", [])}
-    with_data = {w for w, n in counts.items() if n}
-    return sorted(recorded - with_data), sorted(with_data - recorded)
-
-
-# ---------------------------------------------------------------- main
-
-def main():
-    spec = load_slice()
-    release = spec["release"]
-    names = list(spec.get("variables") or {})
-    records, report = [], []
-    if names:
-        docs = parse_documentation(names)
-        columns, codes, counts = read_data(names)
-        undocumented, missing = check_coverage(docs, columns)
-        report += ["## C3: coverage", "",
-                   f"- In the data but not the documentation: {undocumented or 'none'}",
-                   f"- In the documentation but not the data: {missing or 'none'}", ""]
-        to_look_at = []
-        for name in names:
-            rec = build_variable(name, spec["variables"][name] or {}, docs[name], release)
-            for code, n in check_codes(rec, codes.get(name, {})):
-                to_look_at.append(f"- `{name}` code {code}: occurs {n} times, not documented")
-            extra, absent = check_availability(rec, counts.get(name, {}))
-            if extra or absent:
-                to_look_at.append(f"- `{name}`: waves without data {extra}; waves with data not recorded {absent}")
-            records.append(rec)
-        report += ["## Values, labels and waves to look at", ""] + (to_look_at or ["None."])
-    write_jsonl(META / "releases" / release / "variables.jsonl", records)
-    write_report(release, records, report)
-
-
-def write_jsonl(path, records):
+def jsonl(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        for r in records:
+        for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
-def write_report(release, records, body):
-    lines = [f"# Build report: {DATASET}, release {release}", "",
-             "Generated by `build/build_records.py`. Do not edit.", "",
-             f"- Variables: {len(records)}", ""] + body
-    (ROOT / "build" / "report.md").write_text("\n".join(lines) + "\n")
+def src_paths():
+    return {s["id"]: ROOT / s["path"] for s in yaml.safe_load((ROOT / "sources.yaml").read_text())["sources"]}
+
+
+# ------------------------------------------------------------ the combined datasets guide
+
+PAGE = re.compile(r"^\s*(\d+)\s*\|\s*P\s*a\s*g\s*e\s*$")
+
+
+def guide_pages(path):
+    """[(PDF page number, line)] for the guide's text. PDF pages, because the 2021 guide
+    prints no page numbers; every page reference in the records is a PDF page."""
+    out = []
+    for number, page in enumerate(open(path, encoding="utf-8").read().split("\f"), start=1):
+        out += [(number, line) for line in page.split("\n")]
+    return out
+
+
+FIELD = re.compile(r"^\s*(QN\d+\*?:)?\s*(Numerator|Denominator|Summary text|QN variable label|Variable label):\s*(.*)$")
+RUNNING = ("C o mb i n ed", "Combined Datasets User", "C o m b i n e d")
+
+
+def appendix_c(path):
+    """{"QN26": {Numerator, Denominator, Summary text, QN variable label, page}, "Q26": {question, page}}."""
+    pages = guide_pages(path)
+    start = max(i for i, (_, l) in enumerate(pages) if l.strip().startswith("Appendix C:"))
+    out, current, field = {}, None, None
+    for page, line in pages[start:]:
+        if line.strip().startswith("Appendix D:"):
+            break
+        if PAGE.match(line) or any(r in line for r in RUNNING):
+            continue
+        mq = re.match(r"^\s*(Q\d+)\.\s+(.*)$", line)
+        mn = re.match(r"^\s*(QN\d+)\*?:", line)
+        if mq:
+            current, field = mq.group(1), "question"
+            out[current] = {"question": mq.group(2).strip(), "page": page}
+            continue
+        if mn:
+            current = mn.group(1)
+            out[current] = {"page": page}
+        m = FIELD.match(line)
+        if m and current:
+            field = m.group(2)
+            out[current][field] = m.group(3).strip()
+        elif current and field and line.strip():
+            if field == "question" and re.match(r"^\s*[A-Z]\.\s", line):
+                field = None            # the options start; the question is complete
+            elif field != "Variable label":
+                out[current][field] += " " + line.strip()
+        elif not line.strip() and field == "Variable label":
+            field = None
+    return out
+
+
+def guide_table(path, names):
+    """{name: description} from the guide's tables of sample variables: a line starting
+    with the name, then its description, wrapped onto lines indented as far."""
+    lines = [l for _, l in guide_pages(path)]
+    out = {}
+    for name in names:
+        for i, line in enumerate(lines):
+            m = re.match(rf"^\s+{re.escape(name)}\s{{2,}}(\S.*)$", line)
+            if m:
+                col = line.index(m.group(1))
+                text = [m.group(1).strip()]
+                for nxt in lines[i + 1:]:
+                    if not nxt.strip() or len(nxt) - len(nxt.lstrip()) < col - 2:
+                        break
+                    text.append(nxt.strip())
+                out[name] = " ".join(text)
+                break
+    return out
+
+
+def guide_sentence(path, start, end):
+    """The guide's text from `start` up to `end`, verbatim but for line breaks."""
+    text = " ".join(l.strip() for _, l in guide_pages(path) if l.strip() and not PAGE.match(l)
+                    and not any(r in l for r in RUNNING))
+    i = text.index(start)
+    return text[i:text.index(end, i)].strip()
+
+
+# ------------------------------------------------------------ the content document
+
+def row_in(rows, year, qnum):
+    """The standard-questionnaire row whose column for `year` is `qnum`."""
+    found = [r for r in rows if r.part == STANDARD_PART and r.cells.get(year, "").rstrip("*") == qnum]
+    if len(found) > 1:
+        raise ValueError(f"{len(found)} rows have {qnum} in {year}")
+    return found[0] if found else None
+
+
+def years_of(row, upto):
+    return [y for y in row.years if y <= upto]
+
+
+# ------------------------------------------------------------ data
+
+def is_missing(cell):
+    return isinstance(cell, sadc.Code) or cell == " "
+
+
+def read_data(paths, spec, names):
+    """(raw frame, {name: Counter(year) of non-missing}, {name: Counter(code text)})."""
+    raw = sadc.read(paths[spec["data"]], paths[spec["input"]], list(dict.fromkeys(["year"] + names)))
+    counts, codes = {}, {}
+    for name in names:
+        cells = raw[name].tolist()
+        counts[name] = Counter(y for y, c in zip(raw["year"].tolist(), cells) if not is_missing(c))
+        codes[name] = Counter(str(c) for c in cells)
+    return raw, counts, codes
+
+
+# ------------------------------------------------------------ records
+
+def origin_pub(source, location=None, note=None):
+    o = {"origin": "publisher", "source": source}
+    if location:
+        o["location"] = location
+    if note:
+        o["note"] = note
+    return o
+
+
+def facts_for(cfg, release, name):
+    """(name in BASE, slice.yaml's facts) for a variable; other releases go through `also`."""
+    facts = cfg["variables"]
+    if release != BASE:
+        for base_name, f in facts.items():
+            if (f.get("also") or {}).get(release) == name:
+                return base_name, f
+        if name in facts and release in (facts[name].get("also") or {}):
+            return None, {}             # the name belongs to another item in BASE
+    return name, facts.get(name) or {}
+
+
+TYPES = {"question": ["no_answer", "uncodeable", "not_asked"],
+         "other": ["no_answer", "uncodeable"]}
+
+
+def missing_origin(spec, kind):
+    rule, version = RULES["missing"]
+    note = ("A blank (or SAS '.') answer is missing. The Data User's Guide (Data Edits) sets to missing a response "
+            "that 'does not correspond to one of the possible responses' or has more than one response, and both "
+            "answers of a logically inconsistent pair ('Exception - data from demographic questions are not set to "
+            "missing in this case'); a question left blank is missing.")
+    if kind == "question":
+        note += (" The combined datasets guide: 'Datasets from earlier years will have more missing data because "
+                 "questionnaires from earlier years did not include the same standard questions'.")
+    return {"origin": "publisher", "source": spec["users_guide"], "location": "Data Edits",
+            "note": note + f" Types by rule {rule} {version}: one set for question items, another for the rest."}
+
+
+def build_record(cfg, release, spec, name, ctx):
+    base_name, facts = facts_for(cfg, release, name)
+    col = ctx["layout"][name]
+    year = spec["year"]
+    hand = {"origin": "hand", "author": cfg["author"], "date": cfg["date"]}
+    rec = {"dataset": DATASET, "release": release, "table": spec["table"], "name": name}
+    fields = {}
+    if col.label:
+        rec["label"] = col.label
+    m = re.fullmatch(r"(q|qn)(\d+)", name)
+    is_qn = bool(m and m.group(1) == "qn")
+    qnum = f"Q{m.group(2)}" if m else facts.get("question")
+    kind = "qn" if is_qn else "question" if m else "demographic" if facts.get("question") else "other"
+
+    desc = ctx["descriptions"].get(name)
+    if desc:
+        rec["description"] = desc
+        fields["description"] = origin_pub(spec["guide"], "Sample Variables")
+    if name in ("race4", "race7"):
+        rec["notes"] = ctx["race_note"]
+        fields["notes"] = origin_pub(spec["guide"], "Demographic Variables")
+
+    # question text by year, from the content document
+    rows = []
+    if qnum and not is_qn:
+        base = row_in(ctx["rows"], year, qnum)
+        if base is None:
+            ctx["report"].append(f"- `{name}`: no content-document row has {qnum} in {year}")
+        else:
+            rows = sorted([base] + [ctx["by_key"][k] for k in facts.get("wordings", [])], key=lambda r: min(r.years))
+            rows = [r for r in rows if years_of(r, year)]
+    if rows:
+        rec["questions"] = [{"text": r.question, **({"waves": years_of(r, year)} if len(rows) > 1 else {})}
+                            for r in rows]
+        pages = ", ".join(str(r.page) for r in rows)
+        extra = [r.key() for r in rows if r is not base]
+        if extra:
+            fields["questions"] = {**hand, "note": (
+                f"Text from {CONTENT}, pp. {pages}. The row whose {year} column is {qnum} is the publisher's; "
+                f"rows {', '.join(extra)} are assigned to this variable by hand (build/slice.yaml), and the build "
+                "checks that the rows' years are exactly the years with data.")}
+        else:
+            fields["questions"] = origin_pub(CONTENT, f"p. {pages}", f"The row whose {year} column is {qnum}.")
+        ctx["rows_of"][name] = rows
+
+    rec["storage_type"] = "string" if col.char else ("float" if name == "weight" else "integer")
+    fmt = ctx["formats"].get(name)
+    types = TYPES["question" if kind in ("question", "qn") else "other"]
+    if fmt:
+        rec["values"] = [{"code": c, "label": l, "kind": "missing", "missing_types": types,
+                          "origin": missing_origin(spec, kind)} if c in (".", " ")
+                         else {"code": c, "label": l, "kind": "valid"} for c, l in fmt]
+        fields["values"] = origin_pub(spec["formats"], "value statement assigned to " + name)
+    elif is_qn:
+        rec["values"] = [{"code": 1, "kind": "valid"}, {"code": 2, "kind": "valid"},
+                         {"code": ".", "kind": "missing", "missing_types": types, "origin": missing_origin(spec, kind)}]
+        fields["values"] = origin_pub(spec["guide"], "2023 Questionnaire Variables",
+                                      "The qn variables have no value format. The guide: " + ctx["qn_sentence"])
+    if facts.get("measure"):
+        rec["measure"] = facts["measure"]
+        fields["measure"] = hand
+    vt = facts.get("variable_type") or ("recode" if is_qn else "response" if kind == "question" else None)
+    if vt:
+        rec["variable_type"] = vt
+        fields["variable_type"] = {**hand, "note": "From the guide's description of the variable's category: "
+                                   "sample, demographic, questionnaire, or 'dichotomized versions'."}
+
+    if is_qn:
+        c = ctx["appendix"].get(f"QN{m.group(2)}")
+        if c:
+            rec["description"] = c["Summary text"]
+            rec["notes"] = f"Numerator: {c['Numerator']} Denominator: {c['Denominator']}"
+            fields["description"] = fields["notes"] = origin_pub(spec["guide"], f"Appendix C, p. {c['page']}")
+            rec["source_location"] = {"source": spec["guide"], "page": c["page"]}
+    elif kind == "question":
+        c = ctx["appendix"].get(qnum)
+        if c:
+            rec["source_location"] = {"source": spec["guide"], "page": c["page"]}
+            ctx["appendix_q"][name] = c
+
+    if rows:
+        rec["availability"] = [{"wave": y} for y in sorted({y for r in rows for y in years_of(r, year)})]
+        fields["availability"] = dict(fields["questions"])
+    else:
+        rec["availability"] = [{"wave": y} for y in sorted(ctx["counts"][name])]
+        fields["availability"] = {"origin": "data_file", "source": spec["data"],
+                                  "note": "The years in which the variable has non-missing values."}
+    rec["provenance"] = {"record": origin_pub(spec["input"], "input and label statements"), "fields": fields}
+    return rec, kind, base_name
+
+
+# ------------------------------------------------------------ histories and links
+
+def history(name, rows, char, year):
+    """The content document's rows for one item as a code history (STANDARD.md §5.4)."""
+    rule, version = RULES["history"]
+    periods, labels = [], []
+    for r in rows:
+        ys = years_of(r, year)
+        periods.append({"from": ys[0], "to": ys[-1]} if ys[-1] < year else {"from": ys[0]})
+        labels += [l for _, l in r.options if l not in labels]
+    attributes = []
+    for label in labels:
+        codes = []
+        for r in rows:
+            pos = [i for i, (_, l) in enumerate(r.options, start=1) if l == label]
+            codes.append((str(pos[0]) if char else pos[0]) if pos else None)
+        attributes.append({"label": label, "codes": codes})
+    names, last = [], None
+    for r in rows:
+        for y, q in r.years.items():
+            q = q.rstrip("*")
+            if last and last["name"] == q:
+                last["waves"]["to"] = y
+            else:
+                last = {"name": q, "waves": {"from": y, "to": y}}
+                names.append(last)
+    return {"id": f"national/{name}", "table": "national", "name": name, "names": names,
+            "label": rows[-1].question, "periods": periods, "attributes": attributes,
+            "origin": {"origin": "rule", "rule": rule, "rule_version": version, "source": CONTENT,
+                       "location": "pp. " + ", ".join(dict.fromkeys(str(r.page) for r in rows))},
+            "note": ("One period per row of the Questionnaire Content document (one wording with its response "
+                     "options). `names` are the question numbers in each year's single-year national dataset; "
+                     "the combined file uses the release year's number for every year. Codes are each option's "
+                     "position in its row (the first is 1), as in the combined file's formats; the document's "
+                     "letters aren't used because one row skips a letter (2021 Q78: A, C, D, ...).")}
+
+
+def ref(release, name):
+    return {"release": release, "table": "national", "name": name}
+
+
+def compare(a, b):
+    """Relations beyond same_item between two records of one item, and what changed."""
+    va = {str(v["code"]): v.get("label") for v in a.get("values", [])}
+    vb = {str(v["code"]): v.get("label") for v in b.get("values", [])}
+    rel, notes = [], []
+    if set(va) != set(vb):
+        rel.append("codes_changed")
+        notes.append(f"codes {sorted(set(va) ^ set(vb))} in one release only")
+    changed = [c for c in va if c in vb and va[c] != vb[c]]
+    if changed or a.get("label") != b.get("label"):
+        rel.append("labels_changed")
+        if a.get("label") != b.get("label"):
+            notes.append(f"label {a.get('label')!r} -> {b.get('label')!r}")
+        notes += [f"code {c!r} {va[c]!r} -> {vb[c]!r}" for c in changed]
+    return rel, notes
+
+
+def release_links(cfg, old, spec, new, kinds):
+    """Links from release `old` to BASE, and report lines."""
+    links, report = [], []
+    new_year = cfg["releases"][BASE]["year"]
+    for name, rec in old["records"].items():
+        kind, base_name = kinds[(spec["id"], name)]
+        if base_name is None or base_name not in new["records"]:
+            report.append(f"- `{name}` ({rec.get('label')}): no successor in {BASE}")
+            continue
+        target = new["records"][base_name]
+        rel, notes = compare(rec, target)
+        if kind in ("question", "demographic"):
+            old_row = next(r for r in old["rows_of"][name] if spec["year"] in r.years)
+            new_row = next(r for r in new["rows_of"][base_name] if new_year in r.years)
+            if old_row is not new_row:
+                report.append(f"- `{name}` -> `{base_name}`: different rows of the content document; no link")
+                continue
+            rule, version = RULES["links"]
+            origin = {"origin": "rule", "rule": rule, "rule_version": version, "source": CONTENT,
+                      "location": f"p. {new_row.page}"}
+            note = (f"One row of the content document ({new_row.key()}), so the same wording and options: asked as "
+                    f"{old_row.years[spec['year']]} in {spec['year']} and {new_row.years[new_year]} in {new_year}.")
+        elif kind == "qn":
+            a, b = old["appendix"].get(name.upper(), {}), new["appendix"].get(base_name.upper(), {})
+            strip = lambda t: re.sub(r"\bQ\d+\b", "Q", t or "")  # noqa: E731
+            if not a or any(strip(a.get(k)) != strip(b.get(k)) for k in ("Numerator", "Denominator")):
+                report.append(f"- `{name}` -> `{base_name}`: numerator or denominator differs; no link")
+                continue
+            rule, version = RULES["links"]
+            origin = {"origin": "rule", "rule": rule, "rule_version": version, "source": spec["guide"],
+                      "location": f"Appendix C, p. {a['page']}"}
+            note = (f"The same numerator and denominator, but for the question number, in both releases' Appendix C "
+                    f"({base_name.upper()}: {BASE} guide p. {b['page']}).")
+        else:
+            rule, version = RULES["same_name"]
+            origin = {"origin": "rule", "rule": rule, "rule_version": version, "source": spec["guide"],
+                      "location": "Variables Included in the Combined Datasets"}
+            note = "A sample or demographic variable with the same name and description in both releases' guides."
+        relations = ["same_item"] + (["renamed"] if name != base_name else []) + rel
+        if notes:
+            note += " Changed: " + "; ".join(notes) + "."
+        links.append({"from": ref(spec["id"], name), "to": ref(BASE, base_name), "relations": relations,
+                      "origin": origin, "note": note})
+        report.append(f"- `{name}` -> `{base_name}`: {', '.join(relations)}")
+    return links, report
+
+
+# ------------------------------------------------------------ main
+
+def main():
+    cfg = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
+    paths = src_paths()
+    rows = content.rows(paths[CONTENT])
+    by_key = {r.key(): r for r in rows}
+    report, groups, links, histories, kinds, built = [], [], [], [], {}, {}
+    for release, spec in cfg["releases"].items():
+        spec = {**spec, "id": release}
+        names = spec["variables"]
+        guide = paths[spec["guide"]]
+        ctx = {"rows": rows, "by_key": by_key, "report": [], "rows_of": {}, "appendix_q": {},
+               "layout": sadc.layout(paths[spec["input"]]),
+               "formats": sadc.formats(paths[spec["formats"]], paths[spec["input"]]),
+               "appendix": appendix_c(guide),
+               "descriptions": guide_table(guide, ["year", "weight", "stratum", "PSU"]),
+               "race_note": guide_sentence(guide, "Race and ethnicity questions have changed",
+                                           " Refer to YRBS Questionnaire Content"),
+               "qn_sentence": guide_sentence(guide, "The dichotomous variables are set to",
+                                             " Dichotomized")}
+        raw, ctx["counts"], ctx["codes"] = read_data(paths, spec, names)
+        records = {}
+        for name in names:
+            rec, kind, base_name = build_record(cfg, release, spec, name, ctx)
+            kinds[(release, name)] = (kind, base_name)
+            records[name] = rec
+        built[release] = {"records": records, "spec": spec, **ctx}
+
+        # ---- checks against the data, and between the documents
+        report += [f"## Release {release}", "",
+                   f"- Data: {len(raw):,} rows, years {min(raw['year'])}-{max(raw['year'])}; "
+                   f"{len(names)} of the layout's {len(ctx['layout'])} columns in this slice"] + ctx["report"]
+        problems = []
+        for name, rec in records.items():
+            listed = {str(v["code"]) for v in rec.get("values", [])}
+            if rec.get("values"):
+                problems += [f"- C4 `{name}`: code {c!r} occurs {n:,} times; not in values"
+                             for c, n in ctx["codes"][name].items() if c not in listed]
+            recorded = {a["wave"] for a in rec["availability"]}
+            if recorded != set(ctx["counts"][name]):
+                problems.append(f"- C5 `{name}`: recorded, no data {sorted(recorded - set(ctx['counts'][name]))}; "
+                                f"data, not recorded {sorted(set(ctx['counts'][name]) - recorded)}")
+        dupes = int(raw["record"].duplicated().sum())
+        report.append(f"- C12: key `record` is unique: {'yes' if not dupes else f'no, {dupes} duplicates'}")
+        report += problems or ["- C4, C5: every code in the data is in `values`, and each variable's recorded "
+                               "years are exactly the years with non-missing data."]
+        report += ["", "Appendix C, the content document and the formats compared:", ""]
+        diffs = []
+        for name, c in ctx["appendix_q"].items():
+            base = next(r for r in ctx["rows_of"][name] if spec["year"] in r.years)
+            if c["question"] != base.question:
+                diffs.append(f"- `{name}` question: Appendix C {c['question']!r}; content {base.question!r}")
+        for name, rws in ctx["rows_of"].items():
+            base = next(r for r in rws if spec["year"] in r.years)
+            fmt = [l for c, l in ctx["formats"].get(name) or [] if c not in (".", " ")]
+            if fmt != [l for _, l in base.options]:
+                diffs.append(f"- `{name}` options: formats {fmt}; content {[l for _, l in base.options]}")
+        report += (diffs or ["- No differences."]) + [""]
+
+        # ---- groups: the guide's categories, and the content document's topics
+        section = defaultdict(list)
+        for name in names:
+            kind = kinds[(release, name)][0]
+            if name != "record":
+                section[{"qn": "questionnaire", "question": "questionnaire", "demographic": "demographic"}.get(
+                    kind, "demographic" if name.startswith("race") else "sample")].append(name)
+        titles = {"sample": "Sample Variables", "demographic": "Demographic Variables",
+                  "questionnaire": f"{spec['year']} Questionnaire Variables"}
+        for cat, members in section.items():
+            groups.append({"id": f"{release}.{cat}", "kind": "section", "label": titles[cat], "releases": [release],
+                           "members": [ref(release, n) for n in members], "ordered": True,
+                           "origin": origin_pub(spec["guide"], "Variables Included in the Combined Datasets"),
+                           "note": "A category of variables in the guide, limited to this slice."})
+        topics = defaultdict(list)
+        for name, rws in ctx["rows_of"].items():
+            topics[rws[-1].topic].append(name)
+        for topic, members in topics.items():
+            slug = re.sub(r"[^a-z0-9]+", "-", " ".join(topic.lower().split()[:4])).strip("-")
+            groups.append({"id": f"{release}.topic.{slug}", "kind": "section", "label": topic, "releases": [release],
+                           "members": [ref(release, n) for n in members], "ordered": True,
+                           "origin": origin_pub(CONTENT, "topic headings"),
+                           "note": "A topic heading of the Questionnaire Content document, limited to this slice."})
+
+        # ---- each qn is derived from its q
+        for name in names:
+            m = re.fullmatch(r"qn(\d+)", name)
+            if m and f"q{m.group(1)}" in records:
+                c = ctx["appendix"].get(f"QN{m.group(1)}", {})
+                links.append({"from": ref(release, name), "to": ref(release, f"q{m.group(1)}"),
+                              "relations": ["derived_from"],
+                              "origin": origin_pub(spec["guide"], f"Appendix C, p. {c.get('page')}"),
+                              "note": f"Numerator: {c.get('Numerator')} Denominator: {c.get('Denominator')}"})
+        # ---- code histories, for items whose response options changed
+        if release == BASE:
+            for name in names:
+                rws = ctx["rows_of"].get(name) or []
+                if len({tuple(l for _, l in r.options) for r in rws}) > 1:
+                    histories.append(history(name, rws, ctx["layout"][name].char, spec["year"]))
+
+    link_report = []
+    for release in cfg["releases"]:
+        if release != BASE:
+            more, lines = release_links(cfg, built[release], built[release]["spec"], built[BASE], kinds)
+            links += more
+            link_report += [f"## Links from {release} to {BASE}", ""] + lines + [""]
+
+    for release in cfg["releases"]:
+        jsonl(META / "releases" / release / "national" / "variables.jsonl", built[release]["records"].values())
+    jsonl(META / "groups.jsonl", groups)
+    jsonl(META / "links.jsonl", links)
+    jsonl(META / "histories.jsonl", histories)
+    recs = [r for release in cfg["releases"] for r in built[release]["records"].values()]
+    # pdt.derived 0.2 needs a label on every valid code (KeyError otherwise; reported), so
+    # records with unlabeled codes (the qn variables) are left out: none has a signature.
+    labeled = [r for r in recs if all("label" in v for v in r.get("values", []))]
+    jsonl(META / "derived" / "scale_signature.jsonl", scale_signatures(labeled, per_release=True))
+    head = ["# Build report: yrbss", "", "Generated by `build/build_records.py`. Do not edit.", "",
+            f"- {len(recs)} records in {len(cfg['releases'])} releases; {len(groups)} groups, {len(links)} links, "
+            f"{len(histories)} code histories", ""]
+    (ROOT / "build" / "report.md").write_text("\n".join(head + report + link_report) + "\n")
+    print((ROOT / "build" / "report.md").read_text())
 
 
 if __name__ == "__main__":

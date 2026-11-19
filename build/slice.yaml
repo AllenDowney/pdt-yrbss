@@ -1,9 +1,74 @@
 # The variables to build, and facts the sources don't give (origin: hand).
 # Edited by hand; read by build/build_records.py.
-release: "sadc-2023"
-# Start with 30-50 variables that include the hard cases: a battery, an item
-# asked on only some forms, several wordings, several kinds of missing codes,
-# and anything the publisher has corrected (instructions/03-parse-documentation.md).
-variables: {}
-#  name:
-#    measure: categorical   # categorical, ordinal, continuous, count, identifier, weight, text, date
+author: "Claude (PublicDataToolkit Task 29) for Allen Downey"
+date: "2026-11-19"
+
+# Per release: its year (the column of the content document whose question numbers are
+# the release's variable names), its sources, and its variables in file order.
+releases:
+  sadc-2023:
+    year: 2023
+    data: sadc-2023-national
+    input: sadc-2023-sas-input
+    formats: sadc-2023-sas-formats
+    guide: sadc-2023-guide
+    users_guide: yrbs-2023-users-guide
+    table: national
+    variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
+                q16, q26, q27, q28, q29, q41, q42, q43, q46, q48, q56, q59, q80, q84, q85,
+                qn26, qn27, qn42, qn85]
+  sadc-2021:
+    year: 2021
+    data: sadc-2021-national
+    input: sadc-2021-sas-input
+    formats: sadc-2021-sas-formats
+    guide: sadc-2021-guide
+    users_guide: yrbs-2021-users-guide
+    table: national
+    variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
+                q16, q25, q26, q27, q28, q40, q41, q42, q45, q47, q57, q60, q78, q85, q86,
+                qn25, qn26, qn41, qn86]
+
+# Facts by variable name. A name means the same variable in every release that has it
+# (true of the sample and demographic variables). Question items are listed under their
+# 2023 name; `also` gives their names in other releases, which the build checks against
+# the content document (the same row in both years' columns).
+#
+#   measure        STANDARD.md §4.1; left out where the codes mix kinds ("never had sex")
+#   variable_type  from the guide's description of the variable's category
+#   question       the content document's question number for a demographic (Q1 = age)
+#   wordings       further rows of the content document that the combined file folds
+#                  into this variable, by key (first year asked : question number). The
+#                  combined file doesn't say which; the build checks that the rows'
+#                  years are exactly the years with data.
+variables:
+  year:    {variable_type: design}
+  weight:  {variable_type: weight, measure: weight}
+  stratum: {variable_type: design, measure: identifier}
+  PSU:     {variable_type: design, measure: identifier}
+  record:  {variable_type: administrative, measure: identifier}
+  age:     {variable_type: response, measure: ordinal, question: Q1, wordings: ["1991:Q1"]}
+  sex:     {variable_type: response, measure: categorical, question: Q2}
+  grade:   {variable_type: response, measure: ordinal, question: Q3, wordings: ["1991:Q3"]}
+  race4:   {variable_type: computed, measure: categorical}
+  race7:   {variable_type: computed, measure: categorical}
+  q16:     {measure: ordinal}
+  q26:     {measure: categorical, also: {sadc-2021: q25}}
+  q27:     {measure: categorical, also: {sadc-2021: q26}}
+  q28:     {measure: categorical, also: {sadc-2021: q27}}
+  q29:     {measure: ordinal, also: {sadc-2021: q28}}
+  q41:     {also: {sadc-2021: q40}, wordings: ["1991:Q32"]}
+  q42:     {measure: ordinal, also: {sadc-2021: q41}}
+  q43:     {measure: ordinal, also: {sadc-2021: q42}, wordings: ["2017:Q44"]}
+  q46:     {measure: ordinal, also: {sadc-2021: q45}}
+  q48:     {measure: ordinal, also: {sadc-2021: q47}}
+  q56:     {measure: categorical, also: {sadc-2021: q57}}
+  q59:     {also: {sadc-2021: q60}}
+  q80:     {measure: ordinal}
+  q78:     {measure: ordinal}           # sadc-2021 only: screen time, dropped in 2023
+  q84:     {measure: ordinal, also: {sadc-2021: q85}}
+  q85:     {measure: ordinal, also: {sadc-2021: q86}}
+  qn26:    {measure: categorical, also: {sadc-2021: qn25}}
+  qn27:    {measure: categorical, also: {sadc-2021: qn26}}
+  qn42:    {measure: categorical, also: {sadc-2021: qn41}}
+  qn85:    {measure: categorical, also: {sadc-2021: qn86}}

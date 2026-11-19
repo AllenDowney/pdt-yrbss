@@ -2,30 +2,73 @@
 # Schema: PublicDataToolkit/schema/dataset.schema.json. Edited by hand.
 standard_version: "0.1"
 id: yrbss
+kind: survey
 title: "Youth Risk Behavior Surveillance System (YRBSS) combined high school datasets"
 publisher:
   name: "Division of Adolescent and School Health, Centers for Disease Control and Prevention (CDC)"
   url: "https://www.cdc.gov/yrbs/index.html"
 url: "https://www.cdc.gov/yrbs/data/index.html"
-description: "CDC\u0027s Youth Risk Behavior Survey of US high-school students, conducted every odd year since 1991. The combined datasets put every national survey from 1991 to 2023 in one file, with each question mapped to the 2023 questionnaire."
-# Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
-# Quote what the terms pages say in `summary`, then have a person set each field
-# to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
-# shipping anything that depends on it.
+description: >-
+  CDC's Youth Risk Behavior Survey (YRBS) of US high-school students, conducted every
+  odd year since 1991. The combined datasets put every national survey (and many state
+  and district surveys) in one file per site group, with each question mapped to the
+  questionnaire of the release year: "The variable Q27, for instance, means the same
+  thing across all years of data." This repo covers the national file.
+citation: >-
+  Centers for Disease Control and Prevention. [survey year] Youth Risk Behavior Survey
+  Data. Available at: www.cdc.gov/yrbs. Accessed on [date]. (The suggested citation,
+  from https://www.cdc.gov/yrbs/faq/index.html.)
 terms:
   url: "https://www.cdc.gov/other/agencymaterials.html"
-  summary: Not yet reviewed.
-  data: unknown
-  documentation: unknown
-  metadata: unknown
-  llm_processing: unknown
+  summary: >-
+    CDC's "Use of Agency Materials": "Most of the information on the CDC and ATSDR
+    websites is not subject to copyright, is in the public domain, and may be freely
+    used or reproduced without obtaining copyright permission." Four conditions:
+    attribution ("Source: CDC"), a disclaimer that the use doesn't imply endorsement by
+    CDC, HHS or the US Government, no change to the substantive content, and a statement
+    that the material is available on the agency website for no charge. The YRBSS FAQ
+    (https://www.cdc.gov/yrbs/faq/index.html) adds: "There is no charge for the data nor
+    is permission needed to download or use the data," and "YRBS questionnaires in
+    English and Spanish are in the public domain." There is no data-use agreement.
+  notice: >-
+    Source: CDC. Materials developed by the Centers for Disease Control and Prevention
+    (CDC) and available on the agency website for no charge
+    (https://www.cdc.gov/yrbs/data/index.html). Use of these materials, including links to
+    them, does not imply endorsement by CDC, ATSDR, HHS or the United States Government.
+  data: ship
+  documentation: ship
+  metadata: ship
+  llm_processing: allowed
+  reviewed_by: Allen Downey
+  reviewed_on: "2026-11-19"
 dimensions:
   wave:
     label: "year"
+    column: year
+    note: >-
+      The survey year, 1991 to 2023, odd years only. One release of the combined
+      datasets holds every year.
 releases:
   - id: "sadc-2023"
-    label: "2023 YRBS combined high school dataset (1991-2023), national file"
+    label: "2023 YRBS Combined Datasets (1991-2023), high school"
     status: current
-    sources: [sadc-2023-guide]
-    # A release with several data files lists `tables`, each with an id, label,
-    # sources, key and references (STANDARD.md §2.1). Examples: pdt-nsfg, pdt-fars.
+    sources: [sadc-2023-guide, sadc-2023-sas-input, sadc-2023-sas-formats, yrbs-content-1991-2023, yrbs-2023-users-guide]
+    tables:
+      - id: national
+        label: "National data (sadc_2023_national.dat)"
+        description: >-
+          The national surveys, 1991-2023. The release's other files (district, and
+          states in seven groups by name) have the same columns and aren't covered here.
+        sources: [sadc-2023-national]
+        key: [record]
+  - id: "sadc-2021"
+    label: "2021 YRBS Combined Datasets (1991-2021), high school"
+    status: superseded
+    sources: [sadc-2021-guide, sadc-2021-sas-input, sadc-2021-sas-formats, yrbs-content-1991-2023, yrbs-2021-users-guide]
+    tables:
+      - id: national
+        label: "National data (SADC_2021_National.dat)"
+        description: >-
+          The national surveys, 1991-2021. The release's other files aren't covered here.
+        sources: [sadc-2021-national]
+        key: [record]

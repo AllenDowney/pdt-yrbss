@@ -2,17 +2,162 @@
 # questionnaires, release notes, errata and terms pages, upstream packages.
 # Schema: PublicDataToolkit/schema/sources.schema.json. Edited by hand.
 #
-# Once a file is fetched, fill fetched_on, bytes and sha256 (pdt check C6).
-# An upstream package also needs `version` (a tag or commit), and documentation
-# says which releases it `documents`.
+# All are fetched by `make download ARGS=--accept-terms`. www.cdc.gov answers 403 to
+# browser and custom User-Agents but accepts urllib's own, which pdt.download uses.
 sources:
-  - id: sadc-2023-guide
-    title: "2023 YRBS combined high school dataset (1991-2023), national file, codebook"
+  # ---- release sadc-2023
+  - id: sadc-2023-national
+    title: "2023 YRBS Combined Datasets, high school, national data (ASCII, fixed width)"
+    kind: data
+    format: fixed-width text, laid out by the SAS input program
+    url: "https://www.cdc.gov/yrbs/files/sadc_2023/HS/sadc_2023_national.dat"
+    path: data/raw/sadc_2023_national.dat
+    releases: ["sadc-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: cedacde8e82bfadddb4f55c750c6aeed6c8fa1586ad19f70c27d964f8cc4bcec
+    bytes: 197882475
+  - id: sadc-2023-sas-input
+    title: "2023 SADC SAS Input Program: column positions and variable labels"
     kind: codebook
-    format: pdf
-    url: "https://www.cdc.gov/yrbs/media/pdf/2023/2023-YRBS-SADC-Documentation.pdf"
-    path: data/raw/CHANGE-ME
+    format: sas
+    url: "https://www.cdc.gov/yrbs/files/sadc_2023/HS/2023-SADC-SAS-Input-Program.sas"
+    path: data/raw/2023-SADC-SAS-Input-Program.sas
     releases: ["sadc-2023"]
     documents: ["sadc-2023"]
-    redistribution: unknown
+    redistribution: ship
     acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 5ecb357e72221cc8687418e18d5906e3b0d7b509c109ef9efbfdc7d182f2351a
+    bytes: 22071
+  - id: sadc-2023-sas-formats
+    title: "2023 SADC SAS Formats Program: value labels"
+    kind: codebook
+    format: sas
+    url: "https://www.cdc.gov/yrbs/files/sadc_2023/HS/2023-SADC-SAS-Formats-Program.sas"
+    path: data/raw/2023-SADC-SAS-Formats-Program.sas
+    releases: ["sadc-2023"]
+    documents: ["sadc-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 7acf007fa9bb63f40f68ab07ebc0a87c41ff848466b46d44e5de71cfd91456d7
+    bytes: 20045
+  - id: sadc-2023-guide
+    title: "2023 YRBS National, State, and District Combined Datasets User's Guide (October 2024)"
+    kind: codebook
+    format: text
+    url: "https://www.cdc.gov/yrbs/media/pdf/2023/2023-YRBS-SADC-Documentation.pdf"
+    path: data/raw/2023-YRBS-SADC-Documentation.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["sadc-2023"]
+    documents: ["sadc-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 6852b97a30f28f6dc31f6df8f4f024a09cf695840479388bc54f3d5a9f7ca999
+    bytes: 240083
+  - id: yrbs-2023-users-guide
+    title: "2023 National YRBS Data User's Guide (the single-year national file; data edits)"
+    kind: codebook
+    format: text
+    url: "https://www.cdc.gov/yrbs/media/pdf/2023/2023_National_YRBS_Data_Users_Guide508.pdf"
+    path: data/raw/2023_National_YRBS_Data_Users_Guide508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["sadc-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 02155420e2451f8ca78ff4bd0faf70c65efd05706077ae4cf38f4c074cf10e39
+    bytes: 393845
+    note: >-
+      Documents the 2023 single-year national file, not the combined datasets. Used only
+      for what a missing answer means (Data Edits, pp. 7-9).
+  # ---- both releases
+  - id: yrbs-content-1991-2023
+    title: "YRBS Questionnaire Content 1991-2023 (April 2023)"
+    kind: crosswalk
+    format: text
+    url: "https://www.cdc.gov/yrbs/files/2021/pdf/YRBS_Questionnaire_Content_1991-2023_508.pdf"
+    path: data/raw/YRBS_Questionnaire_Content_1991-2023_508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["sadc-2023", "sadc-2021"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: a3ba3c17057ba0dee9f5ee7cd4c9bf30a41d3eadb0f31e5847479ecf964b99a7
+    bytes: 274106
+    note: >-
+      Every wording of every question, 1991-2023, with the question number it had in
+      each year's national dataset. Question text by year and the links between
+      releases come from it.
+  # ---- release sadc-2021
+  - id: sadc-2021-national
+    title: "2021 YRBS Combined Datasets, high school, national data (ASCII, fixed width)"
+    kind: data
+    format: fixed-width text, laid out by the SAS input program
+    url: "https://www.cdc.gov/yrbs/files/sadc_2021/SADC_2021_National.dat"
+    path: data/raw/SADC_2021_National.dat
+    releases: ["sadc-2021"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 2b09211a76f77db54bdceb6bda9ea40f6f67b5ad2513a35289656c88c6ac9cc2
+    bytes: 176632716
+  - id: sadc-2021-sas-input
+    title: "2021 SADC SAS Input Program"
+    kind: codebook
+    format: sas
+    url: "https://www.cdc.gov/yrbs/files/sadc_2021/2021-SADC-SAS-Input-Program.sas"
+    path: data/raw/2021-SADC-SAS-Input-Program.sas
+    releases: ["sadc-2021"]
+    documents: ["sadc-2021"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 3d9d0e44f504da89177e820340ce6297d7c86b15b601f818e0b1c2c60519c178
+    bytes: 18766
+  - id: sadc-2021-sas-formats
+    title: "2021 SADC SAS Formats Program"
+    kind: codebook
+    format: sas
+    url: "https://www.cdc.gov/yrbs/files/sadc_2021/2021-SADC-SAS-Formats-Program.sas"
+    path: data/raw/2021-SADC-SAS-Formats-Program.sas
+    releases: ["sadc-2021"]
+    documents: ["sadc-2021"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 74d1547f2698aff8bae0a775a24d8261c0c11612bbe5355d74077598a7a84a9e
+    bytes: 19353
+  - id: sadc-2021-guide
+    title: "2021 YRBS Combined Datasets User's Guide"
+    kind: codebook
+    format: text
+    url: "https://www.cdc.gov/yrbs/files/2021/pdf/2021-YRBS-SADC-Documentation508.pdf"
+    path: data/raw/2021-YRBS-SADC-Documentation508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["sadc-2021"]
+    documents: ["sadc-2021"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 99f7b1449f2ae307daddca91ae396b2f6037c8fb236f91c543d64073410dd245
+    bytes: 228422
+  - id: yrbs-2021-users-guide
+    title: "2021 National YRBS Data User's Guide (the single-year national file; data edits)"
+    kind: codebook
+    format: text
+    url: "https://www.cdc.gov/yrbs/files/2021/pdf/2021_YRBS_Data_Users_Guide_508.pdf"
+    path: data/raw/2021_YRBS_Data_Users_Guide_508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["sadc-2021"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: 361b1e9ad89fa8cf42a35dd4078aac212949a2af79aabf5381465c0712eec347
+    bytes: 405708
+    note: >-
+      Documents the 2021 single-year national file, not the combined datasets. Used only
+      for what a missing answer means (Data Edits).
