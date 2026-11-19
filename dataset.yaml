@@ -41,6 +41,14 @@ terms:
   llm_processing: allowed
   reviewed_by: Allen Downey
   reviewed_on: "2026-11-19"
+design:
+  weights: [weight]
+  strata: stratum
+  psu: PSU
+  note: >-
+    The guide's "Sample Variables": weight is the "Analytical weight", stratum the "Stratum"
+    and PSU the "Primary Sampling Unit (PSU) - used in statistical analyses". They're the
+    same in every release.
 dimensions:
   wave:
     label: "year"

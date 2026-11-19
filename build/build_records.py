@@ -34,6 +34,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
+    from pdt.compare import compare_text, is_change
     from pdt.derived import scale_signatures
 except ImportError:
     sys.exit("Needs the PublicDataToolkit library on PYTHONPATH (make build sets it).")
@@ -48,8 +49,8 @@ BASE = "sadc-2023"                       # slice.yaml's facts are keyed by this 
 
 RULES = {
     "missing": ("yrbs_missing_types", "0.1"),
-    "links": ("yrbs_links_from_content", "0.1"),
-    "same_name": ("sadc_same_name", "0.1"),
+    "links": ("yrbs_links_from_content", "0.2"),       # 0.2: labels by pdt.compare
+    "same_name": ("sadc_same_name", "0.2"),
     "history": ("yrbs_history_from_content", "0.1"),
 }
 
@@ -348,20 +349,28 @@ def ref(release, name):
 
 
 def compare(a, b):
-    """Relations beyond same_item between two records of one item, and what changed."""
+    """Relations beyond same_item between two records of one item, and what changed.
+
+    Labels are compared with pdt.compare.compare_text, as pdt diff compares them: a difference
+    of case, whitespace or dashes ("1=Female, 2=Male" vs "1=female, 2=male") is noted but
+    isn't labels_changed.
+    """
     va = {str(v["code"]): v.get("label") for v in a.get("values", [])}
     vb = {str(v["code"]): v.get("label") for v in b.get("values", [])}
-    rel, notes = [], []
+    rel, notes, minor = [], [], []
     if set(va) != set(vb):
         rel.append("codes_changed")
         notes.append(f"codes {sorted(set(va) ^ set(vb))} in one release only")
-    changed = [c for c in va if c in vb and va[c] != vb[c]]
-    if changed or a.get("label") != b.get("label"):
+    pairs = [("label", a.get("label"), b.get("label"))] + [(f"code {c!r}", va[c], vb[c]) for c in va if c in vb]
+    for what, x, y in pairs:
+        how = compare_text(x, y)
+        if is_change(how):
+            notes.append(f"{what} {x!r} -> {y!r}")
+        elif how != "same":
+            minor.append(f"{what} {x!r} -> {y!r} ({how})")
+    if any(not n.startswith("codes ") for n in notes):
         rel.append("labels_changed")
-        if a.get("label") != b.get("label"):
-            notes.append(f"label {a.get('label')!r} -> {b.get('label')!r}")
-        notes += [f"code {c!r} {va[c]!r} -> {vb[c]!r}" for c in changed]
-    return rel, notes
+    return rel, notes + [f"not a change of meaning: {m}" for m in minor]
 
 
 def release_links(cfg, old, spec, new, kinds):

@@ -37,7 +37,7 @@ Appendix C, the content document and the formats compared:
 - `PSU` -> `PSU`: same_item
 - `record` -> `record`: same_item
 - `age` -> `age`: same_item
-- `sex` -> `sex`: same_item, labels_changed
+- `sex` -> `sex`: same_item
 - `grade` -> `grade`: same_item
 - `race4` -> `race4`: same_item
 - `race7` -> `race7`: same_item
