@@ -1,0 +1,23 @@
+# Changes here will be overwritten by Copier; do not edit by hand.
+_commit: v0.1.0
+_src_path: /home/downey/PublicDataToolkit
+citation: ''
+dataset_id: yrbss
+dataset_url: https://www.cdc.gov/yrbs/data/index.html
+description: CDC's Youth Risk Behavior Survey of US high-school students, conducted
+    every odd year since 1991. The combined datasets put every national survey from
+    1991 to 2023 in one file, with each question mapped to the 2023 questionnaire.
+form_label: ''
+publisher_name: Division of Adolescent and School Health, Centers for Disease Control
+    and Prevention (CDC)
+publisher_url: https://www.cdc.gov/yrbs/index.html
+release_id: sadc-2023
+release_label: 2023 YRBS combined high school dataset (1991-2023), national file
+source_format: pdf
+source_id: sadc-2023-guide
+source_kind: codebook
+source_url: https://www.cdc.gov/yrbs/media/pdf/2023/2023-YRBS-SADC-Documentation.pdf
+standard_version: '0.1'
+terms_url: https://www.cdc.gov/other/agencymaterials.html
+title: Youth Risk Behavior Surveillance System (YRBSS) combined high school datasets
+wave_label: year

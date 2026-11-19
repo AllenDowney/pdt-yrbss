@@ -1,0 +1,18 @@
+# Every file this repo depends on (STANDARD.md §2.2): data files, codebooks,
+# questionnaires, release notes, errata and terms pages, upstream packages.
+# Schema: PublicDataToolkit/schema/sources.schema.json. Edited by hand.
+#
+# Once a file is fetched, fill fetched_on, bytes and sha256 (pdt check C6).
+# An upstream package also needs `version` (a tag or commit), and documentation
+# says which releases it `documents`.
+sources:
+  - id: sadc-2023-guide
+    title: "2023 YRBS combined high school dataset (1991-2023), national file, codebook"
+    kind: codebook
+    format: pdf
+    url: "https://www.cdc.gov/yrbs/media/pdf/2023/2023-YRBS-SADC-Documentation.pdf"
+    path: data/raw/CHANGE-ME
+    releases: ["sadc-2023"]
+    documents: ["sadc-2023"]
+    redistribution: unknown
+    acquisition: automated
