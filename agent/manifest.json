@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.1.0",
- "inputs_sha256": "843e19ff64154322a4c915fd8530c6f898fe53000e0cfd65a4a365de3ae0364a",
+ "inputs_sha256": "ecc31e3349dd10bfcc2121c351cc015cc4c517ece7178e8aa65a9ca29629be94",
  "dataset": "yrbss",
  "max_tokens": 20000,
  "shards": [
@@ -28,7 +28,7 @@
      "path": "shards/table/sadc-2023-national.jsonl",
      "form": "jsonl",
      "variables": 29,
-     "tokens": 8807
+     "tokens": 9729
     },
     {
      "path": "shards/table/sadc-2023-national.txt",
@@ -62,7 +62,7 @@
      "path": "shards/table/sadc-2021-national.jsonl",
      "form": "jsonl",
      "variables": 29,
-     "tokens": 8851
+     "tokens": 9703
     },
     {
      "path": "shards/table/sadc-2021-national.txt",
@@ -164,7 +164,7 @@
      "path": "shards/group/sadc-2023-questionnaire.jsonl",
      "form": "jsonl",
      "variables": 19,
-     "tokens": 6462
+     "tokens": 7384
     },
     {
      "path": "shards/group/sadc-2023-questionnaire.txt",
@@ -232,7 +232,7 @@
      "path": "shards/group/sadc-2023-topic-unintentional-injuries-and-violence.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1694
+     "tokens": 2057
     },
     {
      "path": "shards/group/sadc-2023-topic-unintentional-injuries-and-violence.txt",
@@ -266,7 +266,7 @@
      "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 2140
+     "tokens": 2468
     },
     {
      "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.txt",
@@ -300,7 +300,7 @@
      "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 798
+     "tokens": 945
     },
     {
      "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.txt",
@@ -368,7 +368,7 @@
      "path": "shards/group/sadc-2023-topic-other-topics.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 789
+     "tokens": 872
     },
     {
      "path": "shards/group/sadc-2023-topic-other-topics.txt",
@@ -694,7 +694,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 4,
-     "tokens": 1283
+     "tokens": 1579
     },
     {
      "path": "shards/scale/yes-no.txt",

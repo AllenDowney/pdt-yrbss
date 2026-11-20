@@ -258,11 +258,16 @@ def build_record(cfg, release, spec, name, ctx):
             q = {"text": r.question}
             if len(rows) > 1:
                 q["waves"] = years_of(r, year)
-            # The item number goes in `number` only when one number covers the wording's years;
-            # most YRBS wordings keep their text while their number changes (Q22 in 1999, Q26 in 2023).
-            numbers = {r.years[y].rstrip("*") for y in years_of(r, year)}
-            if len(numbers) == 1:
-                q["number"] = numbers.pop()
+            # The item number: `number` when one covers the wording's years, else `numbers` with the
+            # waves of each; most YRBS wordings keep their text while their number changes (Q22 in
+            # 1999, Q26 in 2023).
+            by_number = {}
+            for y in years_of(r, year):
+                by_number.setdefault(r.years[y].rstrip("*"), []).append(y)
+            if len(by_number) == 1:
+                q["number"] = next(iter(by_number))
+            else:
+                q["numbers"] = [{"number": n, "waves": ws} for n, ws in by_number.items()]
             if r is not base:
                 q["origin"] = {**hand, "note": (
                     f"Text from {CONTENT}, p. {r.page}, row {r.key()}: assigned to this variable by hand "
