@@ -155,6 +155,11 @@ def row_in(rows, year, qnum):
     return found[0] if found else None
 
 
+def rows_base(rows, year):
+    """The row whose column for the release year names the variable (the publisher's)."""
+    return next(r for r in rows if year in r.years)
+
+
 def years_of(row, upto):
     return [y for y in row.years if y <= upto]
 
@@ -248,17 +253,25 @@ def build_record(cfg, release, spec, name, ctx):
             rows = sorted([base] + [ctx["by_key"][k] for k in facts.get("wordings", [])], key=lambda r: min(r.years))
             rows = [r for r in rows if years_of(r, year)]
     if rows:
-        rec["questions"] = [{"text": r.question, **({"waves": years_of(r, year)} if len(rows) > 1 else {})}
-                            for r in rows]
-        pages = ", ".join(str(r.page) for r in rows)
-        extra = [r.key() for r in rows if r is not base]
-        if extra:
-            fields["questions"] = {**hand, "note": (
-                f"Text from {CONTENT}, pp. {pages}. The row whose {year} column is {qnum} is the publisher's; "
-                f"rows {', '.join(extra)} are assigned to this variable by hand (build/slice.yaml), and the build "
-                "checks that the rows' years are exactly the years with data.")}
-        else:
-            fields["questions"] = origin_pub(CONTENT, f"p. {pages}", f"The row whose {year} column is {qnum}.")
+        rec["questions"] = []
+        for r in rows:
+            q = {"text": r.question}
+            if len(rows) > 1:
+                q["waves"] = years_of(r, year)
+            # The item number goes in `number` only when one number covers the wording's years;
+            # most YRBS wordings keep their text while their number changes (Q22 in 1999, Q26 in 2023).
+            numbers = {r.years[y].rstrip("*") for y in years_of(r, year)}
+            if len(numbers) == 1:
+                q["number"] = numbers.pop()
+            if r is not base:
+                q["origin"] = {**hand, "note": (
+                    f"Text from {CONTENT}, p. {r.page}, row {r.key()}: assigned to this variable by hand "
+                    "(build/slice.yaml); the build checks that the rows' years are exactly the years with data.")}
+            rec["questions"].append(q)
+        pages = ", ".join(dict.fromkeys(str(r.page) for r in rows))
+        fields["questions"] = origin_pub(CONTENT, f"p. {pages}", (
+            f"The row whose {year} column is {qnum}" + (", and other rows as each wording's origin says."
+                                                         if len(rows) > 1 else ".")))
         ctx["rows_of"][name] = rows
 
     rec["storage_type"] = "string" if col.char else ("float" if name == "weight" else "integer")
@@ -298,7 +311,11 @@ def build_record(cfg, release, spec, name, ctx):
 
     if rows:
         rec["availability"] = [{"wave": y} for y in sorted({y for r in rows for y in years_of(r, year)})]
-        fields["availability"] = dict(fields["questions"])
+        extra = [r.key() for r in rows if any("origin" in q for q in rec["questions"]) and r is not rows_base(rows, year)]
+        fields["availability"] = ({"origin": "hand", "author": cfg["author"], "date": cfg["date"], "note": (
+            f"The years of the content document's rows: the publisher's row for {year} and rows {', '.join(extra)}, "
+            "assigned by hand (build/slice.yaml) and checked against the years with data.")}
+            if extra else dict(fields["questions"]))
     else:
         rec["availability"] = [{"wave": y} for y in sorted(ctx["counts"][name])]
         fields["availability"] = {"origin": "data_file", "source": spec["data"],

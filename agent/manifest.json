@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.1.0",
- "inputs_sha256": "5806d6f64efc86964778ae53004aeb468ad05b9bff0c9a90c670ce2e1088822a",
+ "inputs_sha256": "843e19ff64154322a4c915fd8530c6f898fe53000e0cfd65a4a365de3ae0364a",
  "dataset": "yrbss",
  "max_tokens": 20000,
  "shards": [
@@ -28,7 +28,7 @@
      "path": "shards/table/sadc-2023-national.jsonl",
      "form": "jsonl",
      "variables": 29,
-     "tokens": 8764
+     "tokens": 8807
     },
     {
      "path": "shards/table/sadc-2023-national.txt",
@@ -62,7 +62,7 @@
      "path": "shards/table/sadc-2021-national.jsonl",
      "form": "jsonl",
      "variables": 29,
-     "tokens": 8799
+     "tokens": 8851
     },
     {
      "path": "shards/table/sadc-2021-national.txt",
@@ -96,7 +96,7 @@
      "path": "shards/group/sadc-2023-sample.jsonl",
      "form": "jsonl",
      "variables": 4,
-     "tokens": 746
+     "tokens": 717
     },
     {
      "path": "shards/group/sadc-2023-sample.txt",
@@ -130,7 +130,7 @@
      "path": "shards/group/sadc-2023-demographic.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1705
+     "tokens": 1807
     },
     {
      "path": "shards/group/sadc-2023-demographic.txt",
@@ -164,7 +164,7 @@
      "path": "shards/group/sadc-2023-questionnaire.jsonl",
      "form": "jsonl",
      "variables": 19,
-     "tokens": 6482
+     "tokens": 6462
     },
     {
      "path": "shards/group/sadc-2023-questionnaire.txt",
@@ -198,7 +198,7 @@
      "path": "shards/group/sadc-2023-topic-demographics.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1063
+     "tokens": 1181
     },
     {
      "path": "shards/group/sadc-2023-topic-demographics.txt",
@@ -232,7 +232,7 @@
      "path": "shards/group/sadc-2023-topic-unintentional-injuries-and-violence.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1736
+     "tokens": 1694
     },
     {
      "path": "shards/group/sadc-2023-topic-unintentional-injuries-and-violence.txt",
@@ -266,7 +266,7 @@
      "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 2049
+     "tokens": 2140
     },
     {
      "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.txt",
@@ -300,7 +300,7 @@
      "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 811
+     "tokens": 798
     },
     {
      "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.txt",
@@ -334,7 +334,7 @@
      "path": "shards/group/sadc-2023-topic-physical-inactivity.jsonl",
      "form": "jsonl",
      "variables": 1,
-     "tokens": 510
+     "tokens": 506
     },
     {
      "path": "shards/group/sadc-2023-topic-physical-inactivity.txt",
@@ -368,7 +368,7 @@
      "path": "shards/group/sadc-2023-topic-other-topics.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 806
+     "tokens": 789
     },
     {
      "path": "shards/group/sadc-2023-topic-other-topics.txt",
@@ -694,7 +694,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 4,
-     "tokens": 1317
+     "tokens": 1283
     },
     {
      "path": "shards/scale/yes-no.txt",

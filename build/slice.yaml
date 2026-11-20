@@ -1,6 +1,6 @@
 # The variables to build, and facts the sources don't give (origin: hand).
 # Edited by hand; read by build/build_records.py.
-author: "Claude (PublicDataToolkit Task 29) for Allen Downey"
+author: "Claude (PublicDataToolkit Task 29)"
 date: "2026-11-19"
 
 # Per release: its year (the column of the content document whose question numbers are
