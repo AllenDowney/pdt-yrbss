@@ -10,7 +10,7 @@ publisher:
   short_name: CDC
   url: "https://www.cdc.gov/yrbs/index.html"
 url: "https://www.cdc.gov/yrbs/data/index.html"
-scope: "chosen for research on sadness, suicidal thoughts, substance use and their demographics, from the national surveys of 1991-2023, with the survey design variables"
+scope: "chosen for research on adolescent health behaviors: sadness and suicidal thoughts, fighting, alcohol and drug use, sexual activity, social media use and sleep, with demographics and the survey design variables, from the national surveys of 1991-2023"
 description: >-
   CDC's Youth Risk Behavior Survey (YRBS) of US high-school students, conducted every
   odd year since 1991. The combined datasets put every national survey (and many state
@@ -40,7 +40,7 @@ terms:
     use them. pdt-yrbss meets the conditions of CDC's policy: its pages credit CDC and say
     CDC hasn't endorsed them; its converted files keep CDC's values, and CDC's own files are
     kept unchanged; corrections are kept apart from CDC's text; and its pages link to CDC's
-    free copies of every file. The state and district surveys in the release's other files,
+    free copies of every file it uses. The state and district surveys in the release's other files,
     conducted by state and local health and education departments, aren't covered.
   notice: >-
     Source: CDC. Materials developed by the Centers for Disease Control and Prevention
@@ -59,13 +59,14 @@ design:
   psu: PSU
   note: >-
     The guide's "Sample Variables": weight is the "Analytical weight", stratum the "Stratum"
-    and PSU the "Primary Sampling Unit (PSU) - used in statistical analyses". The variables
-    have the same names in both releases. CDC scaled each year's weights "so that the weighted
+    and PSU the "Primary Sampling Unit (PSU) - used in statistical analyses". weight, stratum
+    and PSU have the same names in both releases. CDC scaled each year's weights "so that the weighted
     count of students equals the total sample size" (2023 National YRBS Data User's Guide), so
     they don't sum to a population. Counted in the 2023 release's national file (2026-11-29):
     the weights sum to each year's number of records, except 1999 (15,364 for 15,349 records,
     the same in the 2021 release);
-    stratum codes recur across years (15 of 2021's 16 are also in 2023), and PSU codes don't.
+    stratum codes recur across survey years (15 of the 16 codes in the 2021 survey are also in
+    the 2023 survey), and PSU codes don't.
     How to combine years is yours to decide.
 dimensions:
   wave:
