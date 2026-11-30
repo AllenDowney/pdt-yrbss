@@ -2,7 +2,7 @@
 
 Metadata for the [Youth Risk Behavior Surveillance System (YRBSS) combined high school datasets](https://www.cdc.gov/yrbs/data/index.html), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** a slice: 29 variables in each of two releases of the national file (PublicDataToolkit Task 29).
+**Status:** selected variables: 29 in each of two releases of the national file.
 
 ## What the dataset is
 
@@ -10,7 +10,7 @@ CDC's Youth Risk Behavior Survey (YRBS) asks US high-school students about behav
 
 CDC's **combined datasets** put the surveys of every year in one file, with each question mapped to the questionnaire of the release year. In the 2023 release, `q26` is "Sad or hopeless" in every year it was asked. In the 2021 release, the same item is `q25`, and `q26` is "Considered suicide". Each release renumbers its variables, and `metadata/links.jsonl` connects them.
 
-This repo covers the national file of two releases:
+pdt-yrbss covers the national file of two releases:
 
 | Release | Years | Rows | Variables here |
 |---|---|---|---|
@@ -21,7 +21,7 @@ The variables are the sample design (year, weight, stratum, PSU, record), demogr
 
 ## Terms of use
 
-The data and documentation are public domain under CDC's [Use of Agency Materials](https://www.cdc.gov/other/agencymaterials.html), and the [YRBSS FAQ](https://www.cdc.gov/yrbs/faq/index.html) says "There is no charge for the data nor is permission needed to download or use the data." CDC asks that uses credit CDC, carry a no-endorsement disclaimer, not change the substance of the materials, and say they're available free on CDC's site. Allen Downey reviewed the terms on 2026-11-19; the decision is in [`dataset.yaml`](dataset.yaml).
+The data and documentation are public domain under CDC's [Use of Agency Materials](https://www.cdc.gov/other/agencymaterials.html), and the [YRBSS FAQ](https://www.cdc.gov/yrbs/faq/index.html) says "There is no charge for the data nor is permission needed to download or use the data." CDC asks that uses credit CDC, carry a no-endorsement disclaimer, not change the substance of the materials, and say they're available free on CDC's site. The terms were reviewed on 2026-11-19; the decision is in [`dataset.yaml`](dataset.yaml).
 
 Source: CDC. Materials developed by the Centers for Disease Control and Prevention (CDC) and available on the agency website for no charge (https://www.cdc.gov/yrbs/data/index.html). Use of these materials, including links to them, does not imply endorsement by CDC, ATSDR, HHS or the United States Government.
 
@@ -33,7 +33,7 @@ Source: CDC. Materials developed by the Centers for Disease Control and Preventi
 make download ARGS=--accept-terms
 ```
 
-`make data` then writes the slice in the PublicDataToolkit common format, `data/processed/yrbss-<release>-national.parquet`, and checks that every cell round-trips.
+`make data` then writes the selected variables in the PublicDataToolkit common format, `data/processed/yrbss-<release>-national.parquet`, and checks that every cell round-trips.
 
 ## How to use the metadata
 

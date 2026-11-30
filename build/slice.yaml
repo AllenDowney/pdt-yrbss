@@ -44,8 +44,8 @@ releases:
 variables:
   year:    {variable_type: design}
   weight:  {variable_type: weight, measure: weight}
-  stratum: {variable_type: design, measure: identifier}
-  PSU:     {variable_type: design, measure: identifier}
+  stratum: {variable_type: design, measure: categorical}
+  PSU:     {variable_type: design, measure: categorical}
   record:  {variable_type: administrative, measure: identifier}
   age:     {variable_type: response, measure: ordinal, question: Q1, wordings: ["1991:Q1"]}
   sex:     {variable_type: response, measure: categorical, question: Q2}
@@ -72,3 +72,13 @@ variables:
   qn27:    {measure: categorical, also: {sadc-2021: qn26}}
   qn42:    {measure: categorical, also: {sadc-2021: qn41}}
   qn85:    {measure: categorical, also: {sadc-2021: qn86}}
+
+# Findings beyond the documentation, put on the link between releases (by the variable's name in
+# the newer release); written by hand, dated.
+link_notes:
+  record: >
+    Checked in the data, 2026-11-29: CDC renumbered the records between the two releases. Only 11
+    of the 234,572 record values in sadc-2021 are also in sadc-2023, though the number of rows and
+    the weights' sums for 1991-2021 agree year by year (as do the answers to q25, sadc-2023's q26,
+    the one item compared), so record identifies a student within a release but not across
+    releases.

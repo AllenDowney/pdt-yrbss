@@ -4,16 +4,20 @@ standard_version: "0.1"
 id: yrbss
 kind: survey
 title: "Youth Risk Behavior Surveillance System (YRBSS) combined high school datasets"
+short_title: YRBS
 publisher:
   name: "Division of Adolescent and School Health, Centers for Disease Control and Prevention (CDC)"
+  short_name: CDC
   url: "https://www.cdc.gov/yrbs/index.html"
 url: "https://www.cdc.gov/yrbs/data/index.html"
+scope: "chosen for research on sadness, suicidal thoughts, substance use and their demographics, from the national surveys of 1991-2023, with the survey design variables"
 description: >-
   CDC's Youth Risk Behavior Survey (YRBS) of US high-school students, conducted every
   odd year since 1991. The combined datasets put every national survey (and many state
   and district surveys) in one file per site group, with each question mapped to the
   questionnaire of the release year: "The variable Q27, for instance, means the same
-  thing across all years of data." This repo covers the national file.
+  thing across all years of data." pdt-yrbss covers the national file, from the national
+  surveys, which CDC conducts.
 citation: >-
   Centers for Disease Control and Prevention. [survey year] Youth Risk Behavior Survey
   Data. Available at: www.cdc.gov/yrbs. Accessed on [date]. (The suggested citation,
@@ -21,7 +25,7 @@ citation: >-
 terms:
   url: "https://www.cdc.gov/other/agencymaterials.html"
   summary: >-
-    CDC's "Use of Agency Materials": "Most of the information on the CDC and ATSDR
+    CDC's policy on the use of its materials: "Most of the information on the CDC and ATSDR
     websites is not subject to copyright, is in the public domain, and may be freely
     used or reproduced without obtaining copyright permission." Four conditions:
     attribution ("Source: CDC"), a disclaimer that the use doesn't imply endorsement by
@@ -29,7 +33,15 @@ terms:
     that the material is available on the agency website for no charge. The YRBSS FAQ
     (https://www.cdc.gov/yrbs/faq/index.html) adds: "There is no charge for the data nor
     is permission needed to download or use the data," and "YRBS questionnaires in
-    English and Spanish are in the public domain." There is no data-use agreement.
+    English and Spanish are in the public domain."
+  basis: >-
+    The national YRBS is "conducted by CDC" (2023 National YRBS Data User's Guide), so its
+    data and documentation are CDC's materials, and the FAQ says no permission is needed to
+    use them. pdt-yrbss meets the conditions of CDC's policy: its pages credit CDC and say
+    CDC hasn't endorsed them; its converted files keep CDC's values, and CDC's own files are
+    kept unchanged; corrections are kept apart from CDC's text; and its pages link to CDC's
+    free copies of every file. The state and district surveys in the release's other files,
+    conducted by state and local health and education departments, aren't covered.
   notice: >-
     Source: CDC. Materials developed by the Centers for Disease Control and Prevention
     (CDC) and available on the agency website for no charge
@@ -47,8 +59,13 @@ design:
   psu: PSU
   note: >-
     The guide's "Sample Variables": weight is the "Analytical weight", stratum the "Stratum"
-    and PSU the "Primary Sampling Unit (PSU) - used in statistical analyses". They're the
-    same in every release.
+    and PSU the "Primary Sampling Unit (PSU) - used in statistical analyses". The variables
+    have the same names in both releases. CDC scaled each year's weights "so that the weighted
+    count of students equals the total sample size" (2023 National YRBS Data User's Guide), so
+    they don't sum to a population. Counted in the 2023 release's national file (2026-11-29):
+    the weights sum to each year's number of records, except 1999 (15,364 for 15,349 records);
+    stratum codes recur across years (15 of 2021's 16 are also in 2023), and PSU codes don't.
+    How to combine years is yours to decide.
 dimensions:
   wave:
     label: "year"

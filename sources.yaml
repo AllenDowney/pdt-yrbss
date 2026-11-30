@@ -161,3 +161,16 @@ sources:
     note: >-
       Documents the 2021 single-year national file, not the combined datasets. Used only
       for what a missing answer means (Data Edits).
+  - id: yrbs-faq
+    title: "YRBSS Frequently Asked Questions (permission, public domain, suggested citation)"
+    kind: other
+    format: html
+    url: "https://www.cdc.gov/yrbs/faq/index.html"
+    path: data/raw/terms/yrbs_faq.html
+    releases: [sadc-2023, sadc-2021]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-29"
+    bytes: 88835
+    sha256: e8325b0233cfa7e4302ab8dde11f9317f97a27d650ed9b1f619a09f077042b04
+    note: Quoted in dataset.yaml's terms summary and used for the citation.

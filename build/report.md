@@ -37,14 +37,18 @@ Appendix C, the content document and the formats compared:
 - `PSU` -> `PSU`: same_item
 - `record` -> `record`: same_item
 - `age` -> `age`: same_item
+  - `sex` changed: not a change of meaning: label '1=Female, 2=Male' -> '1=female, 2=male' (text_only)
 - `sex` -> `sex`: same_item
 - `grade` -> `grade`: same_item
 - `race4` -> `race4`: same_item
 - `race7` -> `race7`: same_item
+  - `q16` changed: label 'Times in fight past 12 months' -> 'Physical fighting'
 - `q16` -> `q16`: same_item, labels_changed
 - `q25` -> `q26`: same_item, renamed
 - `q26` -> `q27`: same_item, renamed
+  - `q27` changed: label 'Made a suicide plan past 12 months' -> 'Made a suicide plan'
 - `q27` -> `q28`: same_item, renamed, labels_changed
+  - `q28` changed: label 'Actually attempted suicide' -> 'Attempted suicide'
 - `q28` -> `q29`: same_item, renamed, labels_changed
 - `q40` -> `q41`: same_item, renamed
 - `q41` -> `q42`: same_item, renamed
@@ -55,6 +59,7 @@ Appendix C, the content document and the formats compared:
 - `q60` -> `q59`: same_item, renamed
 - `q78` (Screen time): no successor in sadc-2023
 - `q85` -> `q84`: same_item, renamed
+  - `q86` changed: label 'Hours of sleep on school night' -> 'Sleep'
 - `q86` -> `q85`: same_item, renamed, labels_changed
 - `qn25` -> `qn26`: same_item, renamed
 - `qn26` -> `qn27`: same_item, renamed

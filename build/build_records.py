@@ -434,10 +434,16 @@ def release_links(cfg, old, spec, new, kinds):
                       "location": "Variables Included in the Combined Datasets"}
             note = "A sample or demographic variable with the same name and description in both releases' guides."
         relations = ["same_item"] + (["renamed"] if name != base_name else []) + rel
+        # The rule's basis goes in the origin's note; the differences are the relations, and the site
+        # shows them from the records. A note on the link itself would read as a finding beyond them.
         if notes:
-            note += " Changed: " + "; ".join(notes) + "."
-        links.append({"from": ref(spec["id"], name), "to": ref(BASE, base_name), "relations": relations,
-                      "origin": origin, "note": note})
+            report.append(f"  - `{name}` changed: " + "; ".join(notes))
+        link = {"from": ref(spec["id"], name), "to": ref(BASE, base_name), "relations": relations,
+                "origin": {**origin, "note": note}}
+        # A dated finding beyond the documentation (build/slice.yaml link_notes), such as one found in the data.
+        if base_name in (cfg.get("link_notes") or {}):
+            link["note"] = " ".join(cfg["link_notes"][base_name].split())
+        links.append(link)
         report.append(f"- `{name}` -> `{base_name}`: {', '.join(relations)}")
     return links, report
 
@@ -533,8 +539,9 @@ def main():
                 c = ctx["appendix"].get(f"QN{m.group(1)}", {})
                 links.append({"from": ref(release, name), "to": ref(release, f"q{m.group(1)}"),
                               "relations": ["derived_from"],
-                              "origin": origin_pub(spec["guide"], f"Appendix C, p. {c.get('page')}"),
-                              "note": f"Numerator: {c.get('Numerator')} Denominator: {c.get('Denominator')}"})
+                              "origin": {**origin_pub(spec["guide"], f"Appendix C, p. {c.get('page')}"),
+                                         "note": f"CDC's definition: numerator, {c.get('Numerator')}; "
+                                                 f"denominator, {c.get('Denominator')}"}})
         # ---- code histories, for items whose response options changed
         if release == BASE:
             for name in names:
