@@ -63,7 +63,8 @@ design:
     have the same names in both releases. CDC scaled each year's weights "so that the weighted
     count of students equals the total sample size" (2023 National YRBS Data User's Guide), so
     they don't sum to a population. Counted in the 2023 release's national file (2026-11-29):
-    the weights sum to each year's number of records, except 1999 (15,364 for 15,349 records);
+    the weights sum to each year's number of records, except 1999 (15,364 for 15,349 records,
+    the same in the 2021 release);
     stratum codes recur across years (15 of 2021's 16 are also in 2023), and PSU codes don't.
     How to combine years is yours to decide.
 dimensions:
@@ -71,8 +72,8 @@ dimensions:
     label: "year"
     column: year
     note: >-
-      The survey year, 1991 to 2023, odd years only. One release of the combined
-      datasets holds every year.
+      The survey year, odd years only. Each release of the combined datasets holds every
+      national survey up to its own year: sadc-2021 holds 1991-2021, sadc-2023 1991-2023.
 releases:
   - id: "sadc-2023"
     label: "2023 YRBS Combined Datasets (1991-2023), high school"

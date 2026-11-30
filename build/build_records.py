@@ -288,7 +288,10 @@ def build_record(cfg, release, spec, name, ctx):
                          else {"code": c, "label": l, "kind": "valid"} for c, l in fmt]
         fields["values"] = origin_pub(spec["formats"], "value statement assigned to " + name)
     elif is_qn:
-        rec["values"] = [{"code": 1, "kind": "valid"}, {"code": 2, "kind": "valid"},
+        # Labels in the guide's words: 1 "when the student responds with an answer that is in the
+        # response(s) of interest (ROI)"; "Students that respond otherwise are set to '2.'"
+        rec["values"] = [{"code": 1, "label": "An answer in the response(s) of interest", "kind": "valid"},
+                         {"code": 2, "label": "Responded otherwise", "kind": "valid"},
                          {"code": ".", "kind": "missing", "missing_types": types, "origin": missing_origin(spec, kind)}]
         fields["values"] = origin_pub(spec["guide"], "2023 Questionnaire Variables",
                                       "The qn variables have no value format. The guide: " + ctx["qn_sentence"])
