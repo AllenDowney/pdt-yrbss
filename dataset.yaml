@@ -52,7 +52,7 @@ terms:
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: "2026-11-19"
+  reviewed_on: "2026-11-29"
 design:
   weights: [weight]
   strata: stratum
