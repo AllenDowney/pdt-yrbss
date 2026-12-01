@@ -27,6 +27,8 @@ Source: CDC. Materials developed by the Centers for Disease Control and Preventi
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 [`sources.yaml`](sources.yaml) lists every file, with its URL and checksum. To fetch them (about 400 MB):
 
 ```bash
