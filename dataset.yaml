@@ -79,6 +79,8 @@ releases:
   - id: "sadc-2023"
     label: "2023 YRBS Combined Datasets (1991-2023), high school"
     status: current
+    kind: cumulative   # the national surveys 1991-2023, in the year column
+    supersedes: "sadc-2021"
     sources: [sadc-2023-guide, sadc-2023-sas-input, sadc-2023-sas-formats, yrbs-content-1991-2023, yrbs-2023-users-guide]
     tables:
       - id: national
@@ -91,6 +93,7 @@ releases:
   - id: "sadc-2021"
     label: "2021 YRBS Combined Datasets (1991-2021), high school"
     status: superseded
+    kind: cumulative   # the national surveys 1991-2021, in the year column
     sources: [sadc-2021-guide, sadc-2021-sas-input, sadc-2021-sas-formats, yrbs-content-1991-2023, yrbs-2021-users-guide]
     tables:
       - id: national

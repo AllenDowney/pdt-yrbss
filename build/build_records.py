@@ -221,6 +221,10 @@ def missing_origin(spec, kind):
             "note": note + f" Types by rule {rule} {version}: one set for question items, another for the rest."}
 
 
+DATASET_YAML = yaml.safe_load((Path(__file__).resolve().parents[1] / "dataset.yaml").read_text())
+TABLE_KEYS = {k for r in DATASET_YAML.get("releases") or [] for t in r.get("tables") or [] for k in t.get("key") or []}
+
+
 def build_record(cfg, release, spec, name, ctx):
     base_name, facts = facts_for(cfg, release, name)
     col = ctx["layout"][name]
@@ -328,6 +332,23 @@ def build_record(cfg, release, spec, name, ctx):
         rec["availability"] = [{"wave": y} for y in sorted(ctx["counts"][name])]
         fields["availability"] = {"origin": "data_file", "source": spec["data"],
                                   "note": "The years in which the variable has non-missing values."}
+    # role (STANDARD.md §4.1). By rule: the design's weight, strata and PSU, the table's key, and the
+    # guide's category (a question's response: answer; computed or dichotomized: recode). A `role` in
+    # build/slice.yaml overrides, with its reason there; the schema has no provenance entry for role.
+    rec_role = facts.get("role")
+    if not rec_role:
+        design = DATASET_YAML.get("design") or {}
+        weights = {w if isinstance(w, str) else w["name"] for w in design.get("weights") or []}
+        if base_name in weights:
+            rec_role = "weight"
+        elif base_name in {design.get("strata"), design.get("psu")}:
+            rec_role = "design"
+        elif base_name in TABLE_KEYS:
+            rec_role = "identifier"
+        else:
+            rec_role = {"response": "answer", "recode": "recode", "computed": "recode"}.get(vt)
+    if rec_role:
+        rec["role"] = rec_role
     rec["provenance"] = {"record": origin_pub(spec["input"], "input and label statements"), "fields": fields}
     return rec, kind, base_name
 
