@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.15",
+ "pdt_version": "0.3.1",
  "inputs_sha256": "08cc18f5b0f4066e7e01639b95083fab2ff6d27143a7e314286e2715086cefdc",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "generator_sha256": "d27c38ec0f40c9aba200f8104e340ebfaf0785692f2a9cbc03f2b4658b5f77d0",
  "dataset": "yrbss",
  "max_tokens": 20000,
  "shards": [
@@ -205,7 +205,7 @@
      "path": "shards/group/sadc-2023-topic-demographics.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 224
+     "tokens": 223
     }
    ]
   },
@@ -239,7 +239,7 @@
      "path": "shards/group/sadc-2023-topic-unintentional-injuries-and-violence.txt",
      "form": "txt",
      "variables": 5,
-     "tokens": 366
+     "tokens": 365
     }
    ]
   },
@@ -267,7 +267,7 @@
      "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 2469
+     "tokens": 2468
     },
     {
      "path": "shards/group/sadc-2023-topic-alcohol-and-other-drug.txt",
@@ -301,7 +301,7 @@
      "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 946
+     "tokens": 945
     },
     {
      "path": "shards/group/sadc-2023-topic-sexual-behaviors-that-contribute.txt",
@@ -341,7 +341,7 @@
      "path": "shards/group/sadc-2023-topic-physical-inactivity.txt",
      "form": "txt",
      "variables": 1,
-     "tokens": 172
+     "tokens": 171
     }
    ]
   },
@@ -401,7 +401,7 @@
      "path": "shards/group/sadc-2021-sample.jsonl",
      "form": "jsonl",
      "variables": 0,
-     "tokens": 121
+     "tokens": 120
     },
     {
      "path": "shards/group/sadc-2021-sample.txt",
@@ -471,7 +471,7 @@
      "path": "shards/group/sadc-2021-questionnaire.txt",
      "form": "txt",
      "variables": 0,
-     "tokens": 147
+     "tokens": 146
     }
    ]
   },
@@ -497,7 +497,7 @@
      "path": "shards/group/sadc-2021-topic-demographics.jsonl",
      "form": "jsonl",
      "variables": 0,
-     "tokens": 126
+     "tokens": 125
     },
     {
      "path": "shards/group/sadc-2021-topic-demographics.txt",
@@ -567,7 +567,7 @@
      "path": "shards/group/sadc-2021-topic-alcohol-and-other-drug.txt",
      "form": "txt",
      "variables": 0,
-     "tokens": 154
+     "tokens": 153
     }
    ]
   },
@@ -657,7 +657,7 @@
      "path": "shards/group/sadc-2021-topic-other-topics.jsonl",
      "form": "jsonl",
      "variables": 0,
-     "tokens": 126
+     "tokens": 125
     },
     {
      "path": "shards/group/sadc-2021-topic-other-topics.txt",
@@ -711,7 +711,7 @@
   {
    "path": "variables.txt",
    "variables": 30,
-   "tokens": 1356
+   "tokens": 1355
   }
  ],
  "using": [
