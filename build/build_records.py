@@ -334,21 +334,27 @@ def build_record(cfg, release, spec, name, ctx):
                                   "note": "The years in which the variable has non-missing values."}
     # role (STANDARD.md §4.1). By rule: the design's weight, strata and PSU, the table's key, and the
     # guide's category (a question's response: answer; computed or dichotomized: recode). A `role` in
-    # build/slice.yaml overrides, with its reason there; the schema has no provenance entry for role.
-    rec_role = facts.get("role")
-    if not rec_role:
-        design = DATASET_YAML.get("design") or {}
-        weights = {w if isinstance(w, str) else w["name"] for w in design.get("weights") or []}
-        if base_name in weights:
-            rec_role = "weight"
-        elif base_name in {design.get("strata"), design.get("psu")}:
-            rec_role = "design"
-        elif base_name in TABLE_KEYS:
-            rec_role = "identifier"
-        else:
-            rec_role = {"response": "answer", "recode": "recode", "computed": "recode"}.get(vt)
+    # build/slice.yaml overrides, with `role_by` giving who decided, when and why.
+    rule = {"origin": "rule", "rule": "yrbss_role", "rule_version": "0.1"}
+    design = DATASET_YAML.get("design") or {}
+    weights = {w if isinstance(w, str) else w["name"] for w in design.get("weights") or []}
+    rec_role = origin = None
+    if facts.get("role"):
+        rec_role = facts["role"]
+        origin = {"origin": "hand", **{k: v for k, v in (facts.get("role_by") or {}).items()}}
+    elif base_name in weights:
+        rec_role, origin = "weight", {**rule, "note": "Named in the design's weights (dataset.yaml)."}
+    elif base_name in {design.get("strata"), design.get("psu")}:
+        rec_role, origin = "design", {**rule, "note": "The design's strata or PSU (dataset.yaml)."}
+    elif base_name in TABLE_KEYS:
+        rec_role, origin = "identifier", {**rule, "note": "The table's key (dataset.yaml)."}
+    elif vt in ("response", "recode", "computed"):
+        rec_role = "answer" if vt == "response" else "recode"
+        origin = {**rule, "note": "From variable_type, the guide's category: a questionnaire response is an "
+                                  "answer; a computed or dichotomized variable is a recode."}
     if rec_role:
         rec["role"] = rec_role
+        fields["role"] = origin
     rec["provenance"] = {"record": origin_pub(spec["input"], "input and label statements"), "fields": fields}
     return rec, kind, base_name
 

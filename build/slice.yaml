@@ -38,15 +38,20 @@ releases:
 #   variable_type  from the guide's description of the variable's category
 #   question       the content document's question number for a demographic (Q1 = age)
 #   role           STANDARD.md §4.1, where the build's rules (design, key, the guide's category)
-#                  don't fit: year is the survey year, not a stratum or PSU, and record alone
-#                  identifies a row, so year is administrative (Claude, PublicDataToolkit Task 82,
-#                  2026-12-02)
+#                  don't fit; role_by says who decided, when and why
 #   wordings       further rows of the content document that the combined file folds
 #                  into this variable, by key (first year asked : question number). The
 #                  combined file doesn't say which; the build checks that the rows'
 #                  years are exactly the years with data.
 variables:
-  year:    {variable_type: design, role: administrative}
+  year:
+    variable_type: design
+    role: administrative
+    role_by:
+      author: Claude (PublicDataToolkit Task 82)
+      date: "2026-12-02"
+      note: >-
+        The survey year: not a stratum or PSU, and record alone identifies a row.
   weight:  {variable_type: weight, measure: weight}
   stratum: {variable_type: design, measure: categorical}
   PSU:     {variable_type: design, measure: categorical}
