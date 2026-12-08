@@ -71,6 +71,13 @@ design:
     2026-12-08, the weights for 2025 also sum to its 10,710 records);
     stratum codes recur across survey years (15 of the 16 codes in the 2021 survey are also in
     the 2023 survey), and PSU codes don't.
+    PSUs are nested in strata: CDC's "Software for Analysis of YRBS Data" (September 2024) sets
+    up the design with "nest stratum psu" in SUDAAN (p. 5) and with "svydesign(id=~PSU,
+    weight=~WEIGHT, strata=~STRATUM, data=yrbs_data, nest=TRUE)" in R (p. 20), so a PSU code
+    is unique only within its stratum. Counted in the 2023 and 2025 releases' national files
+    (2026-12-08): within a year, the same PSU code is in more than one stratum in 1991 (4 codes;
+    21 strata, 60 PSUs) and in 2023 (7 codes; 16 strata, 89 PSUs), and in no other year; no stratum
+    has a single PSU. A cluster is (year, stratum, PSU); PSU alone merges distinct clusters.
     How to combine years is yours to decide.
 dimensions:
   wave:

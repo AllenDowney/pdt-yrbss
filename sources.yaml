@@ -222,6 +222,22 @@ sources:
     note: >-
       Documents the 2021 single-year national file, not the combined datasets. Used only
       for what a missing answer means (Data Edits).
+  - id: yrbs-analysis-software
+    title: "Software for Analysis of YRBS Data (September 2024)"
+    kind: other
+    format: text
+    url: "https://www.cdc.gov/yrbs/media/pdf/2023/2023_YRBS_analysis_software.pdf"
+    path: data/raw/2023_YRBS_analysis_software.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: [sadc-2025, sadc-2023, sadc-2021]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-12-08"
+    sha256: 863c77adce84639e8d0e849be90a27a81a669b8a907182bc60d9c86891d910ec
+    bytes: 82148
+    note: >-
+      Linked from CDC's YRBSS Methods page. Quoted in dataset.yaml's design note: CDC's design
+      statements nest PSUs in strata (SUDAAN, p. 5; R, p. 20).
   - id: yrbs-faq
     title: "YRBSS Frequently Asked Questions (permission, public domain, suggested citation)"
     kind: other

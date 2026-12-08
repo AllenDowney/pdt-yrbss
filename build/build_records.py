@@ -345,6 +345,14 @@ def build_record(cfg, release, spec, name, ctx):
                 cfg, release, "input program", cfg["releases"][BASE]["input"], "label statement", (
                     f"{BASE}'s {base_name} has the same name and codes, and the two files' values for "
                     f"1991-{CONTENT_LAST} are the same, year by year (checked by the build)."))
+    if facts.get("label"):
+        # CDC's label statement gives a code key for age, sex and grade ("1=female, 2=male"), not a
+        # label; the codes and their labels are in `values`, from the formats program.
+        rec["label"] = facts["label"]
+        fields["label"] = {"origin": "hand", **(facts.get("label_by") or {}), "note": (
+            f"CDC's SAS input program labels this variable {col.label!r}, a key to its codes rather than "
+            "a label; the codes' labels are in values, from the formats program." if col.label else
+            "The SAS input program gives no label.")}
     m = re.fullmatch(r"(q|qn)(\d+)", name)
     is_qn = bool(m and m.group(1) == "qn")
     qnum = f"Q{m.group(2)}" if m else facts.get("question")
@@ -681,6 +689,13 @@ def release_links(cfg, old, spec, new, kinds):
             origin = {"origin": "rule", "rule": rule, "rule_version": version, "source": spec["guide"],
                       "location": "Variables Included in the Combined Datasets"}
             note = "A sample or demographic variable with the same name and description in both releases' guides."
+        if "labels_changed" in rel and kind in ("question", "qn"):
+            changed = [n for n in notes if not n.startswith("not a change")]
+            only = len(changed) == 1 and changed[0].startswith("label ")
+            note += (f" Only CDC's short variable label changed, from {rec.get('label')!r} to "
+                     f"{target.get('label')!r}; " + ("the numerator and denominator are the same." if kind == "qn" else
+                                                             "the question and its options are the same.") if only else
+                     " What changed: " + "; ".join(changed) + ".")
         relations = ["same_item"] + (["renamed"] if name != target_name else []) + rel + (
             ["data_revised"] if revised else [])
         # The rule's basis goes in the origin's note; the differences are the relations, and the site
@@ -698,6 +713,21 @@ def release_links(cfg, old, spec, new, kinds):
         if checked:
             report.append(checked)
     return links, report
+
+
+def topic_annotations(cfg, built):
+    """Topic tags from build/slice.yaml's `topics` (STANDARD.md §6): ours, not CDC's, one per
+    variable in each release that has it."""
+    out = []
+    for value, t in (cfg.get("topics") or {}).items():
+        origin = {"origin": "hand", **t["by"], "note": " ".join(t["note"].split())}
+        for release in sorted(cfg["releases"], key=lambda r: cfg["releases"][r]["year"]):
+            for base_name in t["members"]:
+                name = name_in(cfg, release, base_name)
+                if name and name in built[release]["records"]:
+                    out.append({"target": {"variable": name, "release": release, "table": "national"},
+                                "kind": "topic", "value": value, "origin": origin})
+    return out
 
 
 # ------------------------------------------------------------ main
@@ -836,6 +866,7 @@ def main():
     for release in cfg["releases"]:
         jsonl(META / "releases" / release / "national" / "variables.jsonl", built[release]["records"].values())
     jsonl(META / "groups.jsonl", groups)
+    jsonl(META / "annotations" / "topics.jsonl", topic_annotations(cfg, built))
     jsonl(META / "links.jsonl", links)
     jsonl(META / "histories.jsonl", histories)
     recs = [r for release in cfg["releases"] for r in built[release]["records"].values()]
