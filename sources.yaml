@@ -5,6 +5,67 @@
 # All are fetched by `make download ARGS=--accept-terms`. www.cdc.gov answers 403 to
 # browser and custom User-Agents but accepts urllib's own, which pdt.download uses.
 sources:
+  # ---- release sadc-2025
+  # CDC's data page (checked 2026-12-08) lists a "Combined Datasets User's Guide" for 2025 without
+  # a link, and its questionnaire page still links the content document for 1991-2023 only, so
+  # neither is published yet. The 2025 Data User's Guide documents the single-year national file,
+  # whose question numbers the 2025 combined file uses.
+  - id: sadc-2025-national
+    title: "2025 YRBS Combined Datasets, high school, national data (ASCII, fixed width)"
+    kind: data
+    format: fixed-width text, laid out by the SAS input program
+    url: "https://www.cdc.gov/yrbs/files/sadc_2025/sadc_2025_national.dat"
+    path: data/raw/sadc_2025_national.dat
+    releases: ["sadc-2025"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-12-08"
+    sha256: 2366e88a164cd627011325bd4e95768d8c16a1a2c3192b10a05b02cacdb4621d
+    bytes: 209919535
+  - id: sadc-2025-sas-input
+    title: "2025 SADC SAS Input Program: column positions and variable labels"
+    kind: codebook
+    format: sas
+    url: "https://www.cdc.gov/yrbs/files/sadc_2025/2025-SADC-SAS-Input-Program.sas"
+    path: data/raw/2025-SADC-SAS-Input-Program.sas
+    releases: ["sadc-2025"]
+    documents: ["sadc-2025"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-12-08"
+    sha256: bc55253aff4249e3c4bd8f4dd8bdc8490df87c47c20cc7a044a51a40eb1d4847
+    bytes: 23550
+  - id: sadc-2025-sas-formats
+    title: "2025 SADC SAS Formats Program: value labels"
+    kind: codebook
+    format: sas
+    url: "https://www.cdc.gov/yrbs/files/sadc_2025/2025-SADC-SAS-Formats-Program.sas"
+    path: data/raw/2025-SADC-SAS-Formats-Program.sas
+    releases: ["sadc-2025"]
+    documents: ["sadc-2025"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-12-08"
+    sha256: 4d535e837468ad94772bdca7b48c7cb5c43ed1e115cbd146da849a4ae048b37f
+    bytes: 20465
+  - id: yrbs-2025-users-guide
+    title: "2025 National YRBS Data User's Guide (September 2026; the single-year national file)"
+    kind: codebook
+    format: text
+    url: "https://www.cdc.gov/yrbs/files/2025/2025-YRBS-Data-Users-Guide-Final.pdf"
+    path: data/raw/2025-YRBS-Data-Users-Guide-Final.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["sadc-2025"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-12-08"
+    sha256: f78b7671d78a953fe92a0a3be9eea74736acc04d1f505eb182a96df56b81bf81
+    bytes: 185420
+    note: >-
+      Documents the 2025 single-year national file, not the combined datasets. Used for the 2025
+      questions, response options and dichotomous (QN) variables (Appendix A), which the combined
+      file's 2025 variables follow by name and label, and for what a missing answer means (Data
+      Edits, pp. 4-9).
   # ---- release sadc-2023
   - id: sadc-2023-national
     title: "2023 YRBS Combined Datasets, high school, national data (ASCII, fixed width)"
@@ -167,10 +228,25 @@ sources:
     format: html
     url: "https://www.cdc.gov/yrbs/faq/index.html"
     path: data/raw/terms/yrbs_faq.html
-    releases: [sadc-2023, sadc-2021]
+    releases: [sadc-2025, sadc-2023, sadc-2021]
     redistribution: ship
     acquisition: automated
     fetched_on: "2026-11-29"
     bytes: 88835
     sha256: e8325b0233cfa7e4302ab8dde11f9317f97a27d650ed9b1f619a09f077042b04
     note: Quoted in dataset.yaml's terms summary and used for the citation.
+  - id: cdc-agency-materials
+    title: "CDC, Use of Agency Materials (the terms of use; last reviewed October 28, 2026)"
+    kind: other
+    format: html
+    url: "https://www.cdc.gov/other/agencymaterials.html"
+    path: data/raw/terms/cdc_agency_materials.html
+    releases: [sadc-2025, sadc-2023, sadc-2021]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-12-08"
+    sha256: ce4947eeeef60392ec42e43ee160d0ca628d9296717cdc3539820c95a4020f23
+    bytes: 84067
+    note: >-
+      The policy terms.summary quotes. Saved 2026-12-08, when sadc-2025 was added; its four
+      conditions read as quoted there.

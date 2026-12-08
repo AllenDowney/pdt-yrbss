@@ -37,7 +37,8 @@ def layout(input_sas):
             for name, (start, end, is_text, label) in parse_sas_input(input_sas).items()}
 
 
-VALUE = re.compile(r'^\s*("([^"]*)"|\.|-?\d+(?:\.\d+)?|other)\s*=\s*"([^"]*)"\s*;?\s*$')
+# A code and its label, quoted with " or ' (the 2025 programs write the blank code as ' '='Missing').
+VALUE = re.compile(r'''^\s*("([^"]*)"|'([^']*)'|\.|-?\d+(?:\.\d+)?|other)\s*=\s*(?:"([^"]*)"|'([^']*)')\s*;?\s*$''')
 
 
 def formats(formats_sas, input_sas):
@@ -54,7 +55,9 @@ def formats(formats_sas, input_sas):
             continue
         m = VALUE.match(line)
         if current and m:
-            raw, quoted, label = m.group(1), m.group(2), m.group(3)
+            raw = m.group(1)
+            quoted = m.group(2) if m.group(2) is not None else m.group(3)
+            label = m.group(4) if m.group(4) is not None else m.group(5)
             if raw == "other":
                 continue
             if quoted is not None:

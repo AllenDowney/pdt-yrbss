@@ -2,10 +2,34 @@
 # Edited by hand; read by build/build_records.py.
 author: "Claude (PublicDataToolkit Task 29)"
 date: "2026-11-19"
+mapped_2025:
+  author: "Claude (PublicDataToolkit Task 94)"
+  date: "2026-12-08"
+  note: >-
+    The 2025 names: each 2023 item's question in the 2025 Data User's Guide, Appendix A, found by
+    its SAS label and wording. q43 (binge drinking, "4 or more drinks in a row" for females, 5 for
+    males) isn't in the 2025 questionnaire or the 2025 combined file, for any year; nor is its
+    dichotomous qn43.
 
 # Per release: its year (the column of the content document whose question numbers are
 # the release's variable names), its sources, and its variables in file order.
 releases:
+  sadc-2025:
+    year: 2025
+    data: sadc-2025-national
+    input: sadc-2025-sas-input
+    formats: sadc-2025-sas-formats
+    # No combined datasets guide for 2025 yet (sources.yaml): the single-year Data User's Guide
+    # stands in for its Appendix C (here Appendix A) and its Data Edits.
+    guide: yrbs-2025-users-guide
+    users_guide: yrbs-2025-users-guide
+    combined_guide: false
+    appendix: A                  # the guide's appendix of questions and QN definitions
+    qn_section: "QN# Variables"
+    table: national
+    variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
+                q15, q26, q27, q28, q29, q40, q41, q44, q46, q54, q57, q77, q81, q83,
+                qn26, qn27, qn41, qn83]
   sadc-2023:
     year: 2023
     data: sadc-2023-national
@@ -32,7 +56,10 @@ releases:
 # Facts by variable name. A name means the same variable in every release that has it
 # (true of the sample and demographic variables). Question items are listed under their
 # 2023 name; `also` gives their names in other releases, which the build checks against
-# the content document (the same row in both years' columns).
+# the content document (the same row in both years' columns). The content document stops at
+# 2023, so the sadc-2025 names were matched by hand (mapped_2025) from the 2025 Data User's
+# Guide, Appendix A, and the build checks each: the same question and options as the 2023 row,
+# and the same answers year by year for 1991-2023 in both files. `null`: not in that release.
 #
 #   measure        STANDARD.md §4.1; left out where the codes mix kinds ("never had sex")
 #   variable_type  from the guide's description of the variable's category
@@ -61,33 +88,41 @@ variables:
   grade:   {variable_type: response, measure: ordinal, question: Q3, wordings: ["1991:Q3"]}
   race4:   {variable_type: computed, measure: categorical}
   race7:   {variable_type: computed, measure: categorical}
-  q16:     {measure: ordinal}
-  q26:     {measure: categorical, also: {sadc-2021: q25}}
-  q27:     {measure: categorical, also: {sadc-2021: q26}}
-  q28:     {measure: categorical, also: {sadc-2021: q27}}
-  q29:     {measure: ordinal, also: {sadc-2021: q28}}
-  q41:     {also: {sadc-2021: q40}, wordings: ["1991:Q32"]}
-  q42:     {measure: ordinal, also: {sadc-2021: q41}}
-  q43:     {measure: ordinal, also: {sadc-2021: q42}, wordings: ["2017:Q44"]}
-  q46:     {measure: ordinal, also: {sadc-2021: q45}}
-  q48:     {measure: ordinal, also: {sadc-2021: q47}}
-  q56:     {measure: categorical, also: {sadc-2021: q57}}
-  q59:     {also: {sadc-2021: q60}}
-  q80:     {measure: ordinal}
+  q16:     {measure: ordinal, also: {sadc-2025: q15}}
+  q26:     {measure: categorical, also: {sadc-2021: q25, sadc-2025: q26}}
+  q27:     {measure: categorical, also: {sadc-2021: q26, sadc-2025: q27}}
+  q28:     {measure: categorical, also: {sadc-2021: q27, sadc-2025: q28}}
+  q29:     {measure: ordinal, also: {sadc-2021: q28, sadc-2025: q29}}
+  q41:     {also: {sadc-2021: q40, sadc-2025: q40}, wordings: ["1991:Q32"]}
+  q42:     {measure: ordinal, also: {sadc-2021: q41, sadc-2025: q41}}
+  q43:     {measure: ordinal, also: {sadc-2021: q42, sadc-2025: null}, wordings: ["2017:Q44"]}   # binge drinking: not in the 2025 file
+  q46:     {measure: ordinal, also: {sadc-2021: q45, sadc-2025: q44}}
+  q48:     {measure: ordinal, also: {sadc-2021: q47, sadc-2025: q46}}
+  q56:     {measure: categorical, also: {sadc-2021: q57, sadc-2025: q54}}
+  q59:     {also: {sadc-2021: q60, sadc-2025: q57}}
+  q80:     {measure: ordinal, also: {sadc-2025: q77}}
   q78:     {measure: ordinal}           # sadc-2021 only: screen time, dropped in 2023
-  q84:     {measure: ordinal, also: {sadc-2021: q85}}
-  q85:     {measure: ordinal, also: {sadc-2021: q86}}
-  qn26:    {measure: categorical, also: {sadc-2021: qn25}}
-  qn27:    {measure: categorical, also: {sadc-2021: qn26}}
-  qn42:    {measure: categorical, also: {sadc-2021: qn41}}
-  qn85:    {measure: categorical, also: {sadc-2021: qn86}}
+  q84:     {measure: ordinal, also: {sadc-2021: q85, sadc-2025: q81}}
+  q85:     {measure: ordinal, also: {sadc-2021: q86, sadc-2025: q83}}
+  qn26:    {measure: categorical, also: {sadc-2021: qn25, sadc-2025: qn26}}
+  qn27:    {measure: categorical, also: {sadc-2021: qn26, sadc-2025: qn27}}
+  qn42:    {measure: categorical, also: {sadc-2021: qn41, sadc-2025: qn41}}
+  qn85:    {measure: categorical, also: {sadc-2021: qn86, sadc-2025: qn83}}
 
-# Findings beyond the documentation, put on the link between releases (by the variable's name in
-# the newer release); written by hand, dated.
+# Findings beyond the documentation, put on the link between releases: by the newer release, then
+# the variable's name in it; written by hand, dated.
 link_notes:
-  record: >
-    Checked in the data, 2026-11-29: CDC renumbered the records between the two releases. Only 11
-    of the 234,572 record values in sadc-2021 are also in sadc-2023, though the number of rows and
-    the weights' sums for 1991-2021 agree year by year (as do the answers to q25, sadc-2023's q26,
-    the one item compared), so record identifies a student within a release but not across
-    releases.
+  sadc-2023:
+    record: >
+      Checked in the data, 2026-11-29: CDC renumbered the records between the two releases. Only 11
+      of the 234,572 record values in sadc-2021 are also in sadc-2023, though the number of rows and
+      the weights' sums for 1991-2021 agree year by year (as do the answers to q25, sadc-2023's q26,
+      the one item compared), so record identifies a student within a release but not across
+      releases.
+  sadc-2025:
+    record: >
+      Checked in the data, 2026-12-08: CDC renumbered the records again. 30,608 of the 254,675
+      record values in sadc-2023 are also in sadc-2025, but none of them is on a row with the same
+      year, weight, age, sex, grade and race, though the number of rows and the weights' sums for
+      1991-2023 agree year by year (as do the answers to every item in this slice), so record
+      identifies a student within a release but not across releases.

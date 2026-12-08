@@ -2,26 +2,27 @@
 
 Metadata for the [Youth Risk Behavior Surveillance System (YRBSS) combined high school datasets](https://www.cdc.gov/yrbs/data/index.html), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** selected variables: 29 in each of two releases of the national file.
+**Status:** selected variables: 28 or 29 in each of three releases of the national file.
 
 ## What the dataset is
 
 CDC's Youth Risk Behavior Survey (YRBS) asks US high-school students about behaviors that affect their health: injuries and violence, mental health, tobacco, alcohol and other drugs, sexual behavior, diet and physical activity. The national survey has been run every odd year since 1991.
 
-CDC's **combined datasets** put the surveys of every year in one file, with each question mapped to the questionnaire of the release year. In the 2023 release, `q26` is "Sad or hopeless" in every year it was asked. In the 2021 release, the same item is `q25`, and `q26` is "Considered suicide". Each release renumbers its variables, and `metadata/links.jsonl` connects them.
+CDC's **combined datasets** put the surveys of every year in one file, with each question mapped to the questionnaire of the release year. In the 2023 release, `q26` is "Sad or hopeless" in every year it was asked. In the 2021 release, the same item is `q25`, and `q26` is "Considered suicide". Each release renumbers its variables (physical fighting is `q16` in 2023 and `q15` in 2025), and `metadata/links.jsonl` connects them.
 
-pdt-yrbss covers the national file of two releases:
+pdt-yrbss covers the national file of three releases:
 
 | Release | Years | Rows | Variables here |
 |---|---|---|---|
+| `sadc-2025` | 1991-2025 | 265,385 | 28 of 281 |
 | `sadc-2023` | 1991-2023 | 254,675 | 29 of 269 |
 | `sadc-2021` | 1991-2021 | 234,572 | 29 of 241 |
 
-The variables are the sample design (year, weight, stratum, PSU, record), demographics (age, sex, grade, race), and items on sadness, suicide, fighting, alcohol, marijuana, sexual activity, screen time or social media, mental health and sleep, with some of CDC's dichotomized (`qn`) versions.
+The variables are the sample design (year, weight, stratum, PSU, record), demographics (age, sex, grade, race), and items on sadness, suicide, fighting, alcohol, marijuana, sexual activity, screen time or social media, mental health and sleep, with some of CDC's dichotomized (`qn`) versions. The 2025 release has no binge-drinking item: CDC dropped it from the 2025 questionnaire and from the 2025 file for every year. CDC hasn't yet published the 2025 combined datasets guide, so the 2025 questions come from the 2025 Data User's Guide (see the 2025 release's description in [`dataset.yaml`](dataset.yaml)).
 
 ## Terms of use
 
-The data and documentation are public domain under CDC's [Use of Agency Materials](https://www.cdc.gov/other/agencymaterials.html), and the [YRBSS FAQ](https://www.cdc.gov/yrbs/faq/index.html) says "There is no charge for the data nor is permission needed to download or use the data." CDC asks that uses credit CDC, carry a no-endorsement disclaimer, not change the substance of the materials, and say they're available free on CDC's site. The terms were reviewed on 2026-11-19; the decision is in [`dataset.yaml`](dataset.yaml).
+The data and documentation are public domain under CDC's [Use of Agency Materials](https://www.cdc.gov/other/agencymaterials.html), and the [YRBSS FAQ](https://www.cdc.gov/yrbs/faq/index.html) says "There is no charge for the data nor is permission needed to download or use the data." CDC asks that uses credit CDC, carry a no-endorsement disclaimer, not change the substance of the materials, and say they're available free on CDC's site. The terms were reviewed on 2026-11-29 and checked again on 2026-12-08, when the 2025 release was added (unchanged); the decision is in [`dataset.yaml`](dataset.yaml).
 
 Source: CDC. Materials developed by the Centers for Disease Control and Prevention (CDC) and available on the agency website for no charge (https://www.cdc.gov/yrbs/data/index.html). Use of these materials, including links to them, does not imply endorsement by CDC, ATSDR, HHS or the United States Government.
 
@@ -29,7 +30,7 @@ Source: CDC. Materials developed by the Centers for Disease Control and Preventi
 
 Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
 
-[`sources.yaml`](sources.yaml) lists every file, with its URL and checksum. To fetch them (about 400 MB):
+[`sources.yaml`](sources.yaml) lists every file, with its URL and checksum. To fetch them (about 600 MB):
 
 ```bash
 make download ARGS=--accept-terms
@@ -40,7 +41,7 @@ make download ARGS=--accept-terms
 ## How to use the metadata
 
 - `metadata/releases/<release>/national/variables.jsonl`: one record per variable, with its question text in each year, codes and missing types, and where each fact came from.
-- `metadata/links.jsonl`: how each 2021 variable continues in 2023 (`q25` -> `q26`), and which `qn` variable is derived from which question.
+- `metadata/links.jsonl`: how each variable continues from one release to the next (`q25` -> `q26` from 2021 to 2023, `q16` -> `q15` from 2023 to 2025), and which `qn` variable is derived from which question.
 - `metadata/histories.jsonl`: items whose response options changed over the years (age, grade, age at first drink).
 - `metadata/groups.jsonl`: the guide's categories of variables and the questionnaire's topics.
 - `docs/`: a page per variable, generated by `make views`.

@@ -10,7 +10,7 @@ publisher:
   short_name: CDC
   url: "https://www.cdc.gov/yrbs/index.html"
 url: "https://www.cdc.gov/yrbs/data/index.html"
-scope: "chosen for research on adolescent health behaviors: sadness and suicidal thoughts, fighting, alcohol and drug use, sexual activity, social media use and sleep, with demographics and the survey design variables, from the national surveys of 1991-2023"
+scope: "chosen for research on adolescent health behaviors: sadness and suicidal thoughts, fighting, alcohol and drug use, sexual activity, social media use and sleep, with demographics and the survey design variables, from the national surveys of 1991-2025"
 description: >-
   CDC's Youth Risk Behavior Survey (YRBS) of US high-school students, conducted every
   odd year since 1991. The combined datasets put every national survey (and many state
@@ -41,7 +41,10 @@ terms:
     CDC hasn't endorsed them; its converted files keep CDC's values, and CDC's own files are
     kept unchanged; corrections are kept apart from CDC's text; and its pages link to CDC's
     free copies of every file it uses. The state and district surveys in the release's other files,
-    conducted by state and local health and education departments, aren't covered.
+    conducted by state and local health and education departments, aren't covered. Checked again on
+    2026-12-08, when sadc-2025 was added: the FAQ is unchanged (the same file as the copy of
+    2026-11-29), and the Use of Agency Materials page, now saved (cdc-agency-materials), has the
+    four conditions as quoted above.
   notice: >-
     Source: CDC. Materials developed by the Centers for Disease Control and Prevention
     (CDC) and available on the agency website for no charge
@@ -60,11 +63,12 @@ design:
   note: >-
     The guide's "Sample Variables": weight is the "Analytical weight", stratum the "Stratum"
     and PSU the "Primary Sampling Unit (PSU) - used in statistical analyses". weight, stratum
-    and PSU have the same names in both releases. CDC scaled each year's weights "so that the weighted
+    and PSU have the same names in all three releases. CDC scaled each year's weights "so that the weighted
     count of students equals the total sample size" (2023 National YRBS Data User's Guide), so
     they don't sum to a population. Counted in the 2023 release's national file (2026-11-29):
     the weights sum to each year's number of records, except 1999 (15,364 for 15,349 records,
-    the same in the 2021 release);
+    the same in the 2021 and 2025 releases; in the 2025 release's national file, counted
+    2026-12-08, the weights for 2025 also sum to its 10,710 records);
     stratum codes recur across survey years (15 of the 16 codes in the 2021 survey are also in
     the 2023 survey), and PSU codes don't.
     How to combine years is yours to decide.
@@ -74,11 +78,39 @@ dimensions:
     column: year
     note: >-
       The survey year, odd years only. Each release of the combined datasets holds every
-      national survey up to its own year: sadc-2021 holds 1991-2021, sadc-2023 1991-2023.
+      national survey up to its own year: sadc-2021 holds 1991-2021, sadc-2023 1991-2023,
+      sadc-2025 1991-2025.
 releases:
+  - id: "sadc-2025"
+    label: "2025 YRBS Combined Datasets (1991-2025), high school"
+    status: current
+    kind: cumulative   # the national surveys 1991-2025, in the year column
+    supersedes: "sadc-2023"
+    sources: [sadc-2025-sas-input, sadc-2025-sas-formats, yrbs-2025-users-guide, yrbs-content-1991-2023]
+    tables:
+      - id: national
+        label: "National data (sadc_2025_national.dat)"
+        description: >-
+          The national surveys, 1991-2025. The release's other files (district, and
+          states in seven groups by name) have the same columns and aren't covered here.
+          CDC's data page lists this release's Combined Datasets User's Guide without a link,
+          and the Questionnaire Content document still ends at 2023 (both checked 2026-12-08).
+          Until they are published, pdt-yrbss takes the 2025 questions and dichotomous
+          variables from the 2025 Data User's Guide (Appendix A), which documents the
+          single-year national file: the combined file uses its question numbers, and for this
+          slice the combined file's labels and value labels match it. The descriptions of the
+          sample variables and the note on race4 and race7 are carried from the 2023 combined
+          guide, labeled as such on each page.
+          Compared with sadc-2023 (checked in the data, 2026-12-08): the rows for 1991-2023 are
+          the same in number and weight, year by year, and so are the answers to every variable
+          in this slice, under their 2025 names; the records are renumbered; 2025 adds 10,710
+          records. Binge drinking (sadc-2023's q43 and qn43) isn't in the 2025 questionnaire,
+          and the 2025 file drops it for every year.
+        sources: [sadc-2025-national]
+        key: [record]
   - id: "sadc-2023"
     label: "2023 YRBS Combined Datasets (1991-2023), high school"
-    status: current
+    status: superseded
     kind: cumulative   # the national surveys 1991-2023, in the year column
     supersedes: "sadc-2021"
     sources: [sadc-2023-guide, sadc-2023-sas-input, sadc-2023-sas-formats, yrbs-content-1991-2023, yrbs-2023-users-guide]
