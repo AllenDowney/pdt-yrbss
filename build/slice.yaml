@@ -121,7 +121,11 @@ variables:
           Checked in the data, 2026-12-08: in this release's file the variable is blank for every row
           before 2025, though sadc-2023's file has 18,301 answers for 2023 (as q65); and 7,340 of the
           10,710 students in 2025 have no answer. The 2025 Data User's Guide asks the question (Q63,
-          Appendix A) and doesn't say why so many are blank.
+          Appendix A) and doesn't say why so many are blank. The blanks go by school cluster: of the
+          55 PSUs in 2025, 41 have no answers, 1 has only answers and 13 are mixed, while the share
+          answering is about the same by grade (31-33%) and sex (30-33%), and 95% of students answered
+          sexual identity (q62). That pattern fits the question being left off many schools'
+          questionnaires; CDC doesn't say so.
   sexid:   {variable_type: computed, measure: categorical, by: *added_2}
   sexid2:  {variable_type: computed, measure: categorical, by: *added_2}
   q84:     {measure: ordinal, also: {sadc-2021: q85, sadc-2025: q81}}
@@ -154,6 +158,7 @@ link_notes:
     q63: >
       Checked in the data, 2026-12-08: CDC blanked this item's 2023 answers. sadc-2023's file has
       18,301 answers for 2023 (as q65); sadc-2025's has none before 2025. In 2025, 3,370 of the
-      10,710 students answered it. The 2025 Data User's Guide asks the same question with the same
-      options (Q63, Appendix A) and doesn't mention the change. Trends in this item across 2023 and
+      10,710 students answered it, and the blanks go by school cluster (41 of the 55 PSUs have no
+      answers; see the variable's notes). The 2025 Data User's Guide asks the same question with the
+      same options (Q63, Appendix A) and doesn't mention the change. Trends in this item across 2023 and
       2025 need sadc-2023's file for 2023.
