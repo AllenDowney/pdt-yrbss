@@ -1,15 +1,31 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "47547f32ccd97f964ee5070e53ca05d54be8ffd44f880dd1d753e90e464ecbae",
+ "inputs_sha256": "df1c0ffd8d0ca86015eb44e1bc4a407cf789201dad168af4a97e0e205a1a91f4",
  "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "yrbss",
  "spec": "0.1.0",
  "files": [
+  "sadc-2025.yaml",
   "sadc-2023.yaml",
   "sadc-2021.yaml",
   "LOSSES.md"
  ],
  "losses": {
+  "sadc-2025": {
+   "release_version": 1,
+   "variables": 28,
+   "untyped": 4,
+   "availability": 449,
+   "provenance_fields": 191,
+   "open_ranges": 1,
+   "numeric_code_labels": 9,
+   "wordings": 3,
+   "missing_codes": 23,
+   "groups": 27,
+   "links": 68,
+   "derived": 12,
+   "histories": 3
+  },
   "sadc-2023": {
    "release_version": 1,
    "variables": 29,
@@ -20,9 +36,9 @@
    "numeric_code_labels": 9,
    "wordings": 4,
    "missing_codes": 24,
-   "groups": 18,
-   "links": 36,
-   "derived": 8,
+   "groups": 27,
+   "links": 68,
+   "derived": 12,
    "histories": 3
   },
   "sadc-2021": {
@@ -35,9 +51,9 @@
    "numeric_code_labels": 9,
    "wordings": 4,
    "missing_codes": 24,
-   "groups": 18,
-   "links": 36,
-   "derived": 8,
+   "groups": 27,
+   "links": 68,
+   "derived": 12,
    "histories": 3
   }
  }
