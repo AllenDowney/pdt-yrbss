@@ -2,7 +2,7 @@
 
 Metadata for the [Youth Risk Behavior Surveillance System (YRBSS) combined high school datasets](https://www.cdc.gov/yrbs/data/index.html), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** selected variables: 36 or 37 in each of three releases of the national file.
+**Status:** selected variables: 38 or 39 in each of three releases of the national file.
 
 ## What the dataset is
 
@@ -14,11 +14,11 @@ pdt-yrbss covers the national file of three releases:
 
 | Release | Years | Rows | Variables here |
 |---|---|---|---|
-| `sadc-2025` | 1991-2025 | 265,385 | 36 of 281 |
-| `sadc-2023` | 1991-2023 | 254,675 | 37 of 269 |
-| `sadc-2021` | 1991-2021 | 234,572 | 36 of 241 |
+| `sadc-2025` | 1991-2025 | 265,385 | 38 of 281 |
+| `sadc-2023` | 1991-2023 | 254,675 | 39 of 269 |
+| `sadc-2021` | 1991-2021 | 234,572 | 38 of 241 |
 
-The variables are the sample design (year, weight, stratum, PSU, record), demographics (age, sex, grade, race), and items on sadness, suicide, fighting, bullying (at school and electronic), sexual identity (from 2021, with CDC's computed sexid and sexid2), transgender identity (2023 and 2025; the 2025 file blanks 2023's answers), alcohol, marijuana, sexual activity, screen time or social media, mental health and sleep, with some of CDC's dichotomized (`qn`) versions. The 2025 release has no binge-drinking item: CDC dropped it from the 2025 questionnaire and from the 2025 file for every year. CDC hasn't yet published the 2025 combined datasets guide, so the 2025 questions come from the 2025 Data User's Guide (see the 2025 release's description in [`dataset.yaml`](dataset.yaml)).
+The variables are the sample design (year, weight, stratum, PSU, record), demographics (age, sex, grade, race), and items on sadness, suicide (including attempts that needed treatment), fighting, bullying (at school and electronic), sexual identity (from 2021, with CDC's computed sexid and sexid2), transgender identity (2023 and 2025; the 2025 file blanks 2023's answers), alcohol, marijuana, sexual activity, screen time or social media, mental health and sleep, with some of CDC's dichotomized (`qn`) versions. The 2025 release has no binge-drinking item: CDC dropped it from the 2025 questionnaire and from the 2025 file for every year. CDC hasn't yet published the 2025 combined datasets guide, so the 2025 questions come from the 2025 Data User's Guide (see the 2025 release's description in [`dataset.yaml`](dataset.yaml)).
 
 ## Terms of use
 

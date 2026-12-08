@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "5352a2654a77eadfbda392384b8a4367d0a7abf9409e1ffd38c894231fbaba3d",
+ "inputs_sha256": "fe65d546b5a06c4e2df746ca34d4d9aacef74bebcda752a375028c73f0907dfd",
  "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "yrbss",
  "files": [
@@ -55,6 +55,7 @@
   "variables/national/q27.html",
   "variables/national/q28.html",
   "variables/national/q29.html",
+  "variables/national/q30.html",
   "variables/national/q40.html",
   "variables/national/q41.html",
   "variables/national/q42.html",
@@ -86,6 +87,8 @@
   "variables/national/qn25.html",
   "variables/national/qn26.html",
   "variables/national/qn27.html",
+  "variables/national/qn29.html",
+  "variables/national/qn30.html",
   "variables/national/qn41.html",
   "variables/national/qn42.html",
   "variables/national/qn83.html",

@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "5352a2654a77eadfbda392384b8a4367d0a7abf9409e1ffd38c894231fbaba3d",
+ "inputs_sha256": "fe65d546b5a06c4e2df746ca34d4d9aacef74bebcda752a375028c73f0907dfd",
  "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "yrbss",
  "max_tokens": 20000,
@@ -20,22 +20,22 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
-   "count": 36,
+   "count": 38,
    "files": [
     {
      "path": "shards/table/sadc-2025-national.jsonl",
      "form": "jsonl",
-     "variables": 36,
-     "tokens": 12624
+     "variables": 38,
+     "tokens": 13374
     },
     {
      "path": "shards/table/sadc-2025-national.txt",
      "form": "txt",
-     "variables": 36,
-     "tokens": 1566
+     "variables": 38,
+     "tokens": 1715
     }
    ]
   },
@@ -54,22 +54,22 @@
    "releases": [
     "sadc-2023"
    ],
-   "n_in_scope": 37,
+   "n_in_scope": 39,
    "rule_versions": {},
    "notes": [],
-   "count": 37,
+   "count": 39,
    "files": [
     {
      "path": "shards/table/sadc-2023-national.jsonl",
      "form": "jsonl",
-     "variables": 37,
-     "tokens": 12877
+     "variables": 39,
+     "tokens": 13619
     },
     {
      "path": "shards/table/sadc-2023-national.txt",
      "form": "txt",
-     "variables": 37,
-     "tokens": 1629
+     "variables": 39,
+     "tokens": 1779
     }
    ]
   },
@@ -88,22 +88,22 @@
    "releases": [
     "sadc-2021"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
-   "count": 36,
+   "count": 38,
    "files": [
     {
      "path": "shards/table/sadc-2021-national.jsonl",
      "form": "jsonl",
-     "variables": 36,
-     "tokens": 12464
+     "variables": 38,
+     "tokens": 13204
     },
     {
      "path": "shards/table/sadc-2021-national.txt",
      "form": "txt",
-     "variables": 36,
-     "tokens": 1629
+     "variables": 38,
+     "tokens": 1779
     }
    ]
   },
@@ -122,7 +122,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {
     "yrbs_sections_by_kind": "0.1"
    },
@@ -158,7 +158,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {
     "yrbs_sections_by_kind": "0.1"
    },
@@ -194,24 +194,24 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {
     "yrbs_sections_by_kind": "0.1"
    },
    "notes": [],
-   "count": 24,
+   "count": 26,
    "files": [
     {
      "path": "shards/group/sadc-2025-questionnaire.jsonl",
      "form": "jsonl",
-     "variables": 24,
-     "tokens": 9584
+     "variables": 26,
+     "tokens": 10333
     },
     {
      "path": "shards/group/sadc-2025-questionnaire.txt",
      "form": "txt",
-     "variables": 24,
-     "tokens": 1181
+     "variables": 26,
+     "tokens": 1331
     }
    ]
   },
@@ -230,7 +230,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -264,7 +264,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -298,22 +298,22 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/group/sadc-2025-topic-unintentional-injuries-and-violence.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 2966
+     "variables": 8,
+     "tokens": 3351
     },
     {
      "path": "shards/group/sadc-2025-topic-unintentional-injuries-and-violence.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 464
+     "variables": 8,
+     "tokens": 522
     }
    ]
   },
@@ -332,7 +332,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 4,
@@ -366,7 +366,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 1,
@@ -400,7 +400,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 2,
@@ -432,7 +432,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -464,7 +464,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -496,7 +496,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -528,7 +528,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -560,7 +560,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -592,7 +592,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -624,7 +624,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -656,7 +656,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -688,7 +688,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -720,7 +720,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -752,7 +752,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -784,7 +784,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -816,7 +816,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -848,7 +848,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -880,7 +880,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -912,7 +912,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -944,7 +944,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -976,7 +976,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {},
    "notes": [],
    "count": 0,
@@ -1012,7 +1012,7 @@
    "releases": [
     "sadc-2025"
    ],
-   "n_in_scope": 36,
+   "n_in_scope": 38,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
@@ -1038,8 +1038,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 38,
-   "tokens": 1796
+   "variables": 40,
+   "tokens": 1947
   }
  ],
  "using": [
