@@ -141,6 +141,49 @@ variables:
   qn84:    {measure: categorical, by: *added_2, also: {sadc-2021: qn85, sadc-2025: qn81}}   # poor mental health (#1)
   qn85:    {measure: categorical, also: {sadc-2021: qn86, sadc-2025: qn83}}
 
+# Lineage ids (renumbered_names.md, decided 2026-12-08): CDC numbers questions by position, so a
+# question lineage's public name is a slug of CDC's short SAS label in the latest release that has
+# it, not any release's q-name; a qn recode takes its question's id plus "_qn". Sample and
+# demographic variables (year, weight, stratum, PSU, record, age, sex, grade, race4, race7, sexid,
+# sexid2) keep CDC's names, which CDC doesn't renumber.
+# DRAFT on branch slug-ids: applied once pdt v0.6.0 is tagged; the field the build hands to the
+# toolkit follows v0.6.0's interface. Keyed by 2023 name, like `variables`. "override" marks an id
+# that isn't the plain slug, with the reason.
+lineage_ids:
+  by: {author: "Claude (PublicDataToolkit Task 94)", date: "2026-12-08"}
+  ids:
+    q16:  physical_fighting              # "Physical fighting"
+    q24:  bullying_at_school             # "Bullying at school"
+    q25:  electronic_bullying            # "Electronic bullying"
+    q26:  sad_or_hopeless                # "Sad or hopeless"
+    q27:  considered_suicide             # "Considered suicide"
+    q28:  suicide_plan                   # override: "Made a suicide plan" -> made_a_suicide_plan
+    q29:  attempted_suicide              # "Attempted suicide"
+    q30:  injurious_suicide_attempt      # "Injurious suicide attempt"
+    q41:  initiation_of_alcohol_use      # "Initiation of alcohol use"
+    q42:  current_alcohol_use            # "Current alcohol use"
+    q43:  current_binge_drinking         # "Current binge drinking" (sadc-2023's label; not in sadc-2025)
+    q46:  ever_marijuana_use             # "Ever marijuana use"
+    q48:  current_marijuana_use          # "Current marijuana use"
+    q56:  ever_sexual_intercourse        # "Ever sexual intercourse"
+    q59:  current_sexual_activity        # "Current sexual activity"
+    q64:  sexual_identity                # "Sexual identity"
+    q65:  transgender                    # "Transgender"
+    q78:  screen_time                    # "Screen time" (sadc-2021 only)
+    q80:  social_media                   # "Social media"
+    q84:  current_mental_health          # "Current mental health"
+    q85:  sleep_hours                    # override: "Sleep" names the topic, not the item (hours on a school night; sadc-2021's label)
+    qn24: bullying_at_school_qn
+    qn25: electronic_bullying_qn
+    qn26: sad_or_hopeless_qn
+    qn27: considered_suicide_qn
+    qn28: suicide_plan_qn
+    qn29: attempted_suicide_qn
+    qn30: injurious_suicide_attempt_qn
+    qn42: current_alcohol_use_qn
+    qn84: current_mental_health_qn
+    qn85: sleep_hours_qn
+
 # Topic tags (STANDARD.md §6, metadata/annotations/topics.jsonl): ours, not CDC's, so results built
 # on them are approximate. Members by their 2023 names; the build tags each release's name.
 topics:
