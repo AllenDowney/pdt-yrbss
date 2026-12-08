@@ -730,6 +730,27 @@ def topic_annotations(cfg, built):
     return out
 
 
+def lineage_names(cfg, built):
+    """Declared lineage names from build/slice.yaml's `lineage_ids` (STANDARD.md §5.5): CDC numbers
+    questions by position, so a question lineage is named by a slug of CDC's short label. Each names its
+    variable by one record: BASE's, or the first other release (by year) that has it."""
+    spec = cfg.get("lineage_ids") or {}
+    order = [BASE] + sorted((r for r in cfg["releases"] if r != BASE), key=lambda r: cfg["releases"][r]["year"])
+    out = []
+    for base_name, lineage in (spec.get("ids") or {}).items():
+        release, name = next((r, name_in(cfg, r, base_name)) for r in order
+                             if name_in(cfg, r, base_name) in built[r]["records"])
+        why = (spec.get("overrides") or {}).get(base_name)
+        label = built[release]["records"][name].get("label")
+        note = (f"Chosen by hand: {' '.join(why.split())}" if why else
+                f"A slug of CDC's short label, {label!r}" + ("" if name.startswith("qn") else ".")) 
+        if base_name.startswith("qn"):
+            note = f"Its question's id plus \"_qn\", for CDC's dichotomous recode ({label!r})."
+        out.append({"member": {"release": release, "table": "national", "name": name}, "name": lineage,
+                    "origin": {"origin": "hand", **spec["by"], "note": note}})
+    return out
+
+
 # ------------------------------------------------------------ main
 
 def main():
@@ -867,6 +888,7 @@ def main():
         jsonl(META / "releases" / release / "national" / "variables.jsonl", built[release]["records"].values())
     jsonl(META / "groups.jsonl", groups)
     jsonl(META / "annotations" / "topics.jsonl", topic_annotations(cfg, built))
+    jsonl(META / "lineage_names.jsonl", lineage_names(cfg, built))
     jsonl(META / "links.jsonl", links)
     jsonl(META / "histories.jsonl", histories)
     recs = [r for release in cfg["releases"] for r in built[release]["records"].values()]
