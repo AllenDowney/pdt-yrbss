@@ -2,7 +2,7 @@
 # Edited by hand; read by build/build_records.py.
 author: "Claude (PublicDataToolkit Task 29)"
 date: "2026-11-19"
-# Variables and facts added in Task 94 (issues #1, #2, #5 and #7): their author and date.
+# Variables and facts added in Task 94 (issues #1, #2, #5 and #7; qn43 for the absent declaration): their author and date.
 added_2: &added_2 {author: "Claude (PublicDataToolkit Task 94)", date: "2026-12-08"}
 mapped_2025:
   author: "Claude (PublicDataToolkit Task 94)"
@@ -42,7 +42,7 @@ releases:
     table: national
     variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
                 q65, q64, sexid, sexid2, q16, q24, q25, q26, q27, q28, q29, q30, q41, q42, q43, q46, q48, q56,
-                q59, q80, q84, q85, qn24, qn25, qn26, qn27, qn28, qn29, qn30, qn42, qn84, qn85]
+                q59, q80, q84, q85, qn24, qn25, qn26, qn27, qn28, qn29, qn30, qn42, qn43, qn84, qn85]
   sadc-2021:
     year: 2021
     data: sadc-2021-national
@@ -53,7 +53,7 @@ releases:
     table: national
     variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
                 q65, sexid, sexid2, q16, q23, q24, q25, q26, q27, q28, q29, q40, q41, q42, q45, q47, q57, q60,
-                q78, q85, q86, qn23, qn24, qn25, qn26, qn27, qn28, qn29, qn41, qn85, qn86]
+                q78, q85, q86, qn23, qn24, qn25, qn26, qn27, qn28, qn29, qn41, qn42, qn85, qn86]
 
 # Facts by variable name. A name means the same variable in every release that has it
 # (true of the sample and demographic variables). Question items are listed under their
@@ -136,6 +136,7 @@ variables:
   qn29:    {measure: categorical, by: *added_2, also: {sadc-2021: qn28, sadc-2025: qn29}}   # attempted (#1)
   qn30:    {measure: categorical, by: *added_2, also: {sadc-2021: qn29, sadc-2025: qn30}}
   qn42:    {measure: categorical, also: {sadc-2021: qn41, sadc-2025: qn41}}
+  qn43:    {measure: categorical, by: *added_2, also: {sadc-2021: qn42, sadc-2025: null}}   # binge drinking; absent from sadc-2025 (dataset.yaml)
   qn24:    {measure: categorical, by: *added_2, also: {sadc-2021: qn23, sadc-2025: qn23}}
   qn25:    {measure: categorical, by: *added_2, also: {sadc-2021: qn24, sadc-2025: qn24}}
   qn84:    {measure: categorical, by: *added_2, also: {sadc-2021: qn85, sadc-2025: qn81}}   # poor mental health (#1)
@@ -181,6 +182,7 @@ lineage_ids:
     qn29: attempted_suicide_qn
     qn30: injurious_suicide_attempt_qn
     qn42: current_alcohol_use_qn
+    qn43: current_binge_drinking_qn
     qn84: current_mental_health_qn
     qn85: sleep_hours_qn
 

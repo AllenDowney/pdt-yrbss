@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "1038cab0aa0da1b14b77a6e844027158a4371864d919b91c267ac0fb377fc0f1",
- "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
+ "inputs_sha256": "221d2219eaf58eb75cb62a009dd01bb557cac9e06021d86fc3d74313b5dab1ff",
+ "generator_sha256": "8c697c0f8a60acd85514bdc3032fc36e54cab1219dcccfa7202e16677cbd9150",
  "dataset": "yrbss",
  "files": [
   ".nojekyll",
@@ -92,6 +92,7 @@
   "variables/national/qn30.html",
   "variables/national/qn41.html",
   "variables/national/qn42.html",
+  "variables/national/qn43.html",
   "variables/national/qn81.html",
   "variables/national/qn83.html",
   "variables/national/qn84.html",
