@@ -2,6 +2,8 @@
 # Edited by hand; read by build/build_records.py.
 author: "Claude (PublicDataToolkit Task 29)"
 date: "2026-11-19"
+# Variables added for issue #2 (bullying, sexual and transgender identity): their facts' author and date.
+added_2: &added_2 {author: "Claude (PublicDataToolkit Task 94)", date: "2026-12-08"}
 mapped_2025:
   author: "Claude (PublicDataToolkit Task 94)"
   date: "2026-12-08"
@@ -28,8 +30,8 @@ releases:
     qn_section: "QN# Variables"
     table: national
     variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
-                q15, q26, q27, q28, q29, q40, q41, q44, q46, q54, q57, q77, q81, q83,
-                qn26, qn27, qn41, qn83]
+                q63, q62, sexid, sexid2, q15, q23, q24, q26, q27, q28, q29, q40, q41, q44, q46, q54,
+                q57, q77, q81, q83, qn23, qn24, qn26, qn27, qn41, qn83]
   sadc-2023:
     year: 2023
     data: sadc-2023-national
@@ -39,8 +41,8 @@ releases:
     users_guide: yrbs-2023-users-guide
     table: national
     variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
-                q16, q26, q27, q28, q29, q41, q42, q43, q46, q48, q56, q59, q80, q84, q85,
-                qn26, qn27, qn42, qn85]
+                q65, q64, sexid, sexid2, q16, q24, q25, q26, q27, q28, q29, q41, q42, q43, q46, q48, q56,
+                q59, q80, q84, q85, qn24, qn25, qn26, qn27, qn42, qn85]
   sadc-2021:
     year: 2021
     data: sadc-2021-national
@@ -50,8 +52,8 @@ releases:
     users_guide: yrbs-2021-users-guide
     table: national
     variables: [year, weight, stratum, PSU, record, age, sex, grade, race4, race7,
-                q16, q25, q26, q27, q28, q40, q41, q42, q45, q47, q57, q60, q78, q85, q86,
-                qn25, qn26, qn41, qn86]
+                q65, sexid, sexid2, q16, q23, q24, q25, q26, q27, q28, q40, q41, q42, q45, q47, q57, q60,
+                q78, q85, q86, qn23, qn24, qn25, qn26, qn41, qn86]
 
 # Facts by variable name. A name means the same variable in every release that has it
 # (true of the sample and demographic variables). Question items are listed under their
@@ -89,6 +91,8 @@ variables:
   race4:   {variable_type: computed, measure: categorical}
   race7:   {variable_type: computed, measure: categorical}
   q16:     {measure: ordinal, also: {sadc-2025: q15}}
+  q24:     {measure: categorical, by: *added_2, also: {sadc-2021: q23, sadc-2025: q23}}   # bullied at school (Task 94, #2)
+  q25:     {measure: categorical, by: *added_2, also: {sadc-2021: q24, sadc-2025: q24}, wordings: ["2011:Q23"]}   # electronic bullying
   q26:     {measure: categorical, also: {sadc-2021: q25, sadc-2025: q26}}
   q27:     {measure: categorical, also: {sadc-2021: q26, sadc-2025: q27}}
   q28:     {measure: categorical, also: {sadc-2021: q27, sadc-2025: q28}}
@@ -102,11 +106,29 @@ variables:
   q59:     {also: {sadc-2021: q60, sadc-2025: q57}}
   q80:     {measure: ordinal, also: {sadc-2025: q77}}
   q78:     {measure: ordinal}           # sadc-2021 only: screen time, dropped in 2023
+  q64:     {measure: categorical, by: *added_2, also: {sadc-2021: q65, sadc-2025: q62}}   # sexual identity, asked from 2021
+  q65:                                  # transgender, sadc-2023 and sadc-2025; 2023's answers blank in 2025
+    measure: categorical
+    by: *added_2
+    also: {sadc-2021: null, sadc-2025: q63}
+    release_notes:
+      sadc-2025:
+        author: "Claude (PublicDataToolkit Task 94)"
+        date: "2026-12-08"
+        text: >-
+          Checked in the data, 2026-12-08: in this release's file the variable is blank for every row
+          before 2025, though sadc-2023's file has 18,301 answers for 2023 (as q65); and 7,340 of the
+          10,710 students in 2025 have no answer. The 2025 Data User's Guide asks the question (Q63,
+          Appendix A) and doesn't say why so many are blank.
+  sexid:   {variable_type: computed, measure: categorical, by: *added_2}
+  sexid2:  {variable_type: computed, measure: categorical, by: *added_2}
   q84:     {measure: ordinal, also: {sadc-2021: q85, sadc-2025: q81}}
   q85:     {measure: ordinal, also: {sadc-2021: q86, sadc-2025: q83}}
   qn26:    {measure: categorical, also: {sadc-2021: qn25, sadc-2025: qn26}}
   qn27:    {measure: categorical, also: {sadc-2021: qn26, sadc-2025: qn27}}
   qn42:    {measure: categorical, also: {sadc-2021: qn41, sadc-2025: qn41}}
+  qn24:    {measure: categorical, by: *added_2, also: {sadc-2021: qn23, sadc-2025: qn23}}
+  qn25:    {measure: categorical, by: *added_2, also: {sadc-2021: qn24, sadc-2025: qn24}}
   qn85:    {measure: categorical, also: {sadc-2021: qn86, sadc-2025: qn83}}
 
 # Findings beyond the documentation, put on the link between releases: by the newer release, then
@@ -126,3 +148,9 @@ link_notes:
       year, weight, age, sex, grade and race, though the number of rows and the weights' sums for
       1991-2023 agree year by year (as do the answers to every item in this slice), so record
       identifies a student within a release but not across releases.
+    q63: >
+      Checked in the data, 2026-12-08: CDC blanked this item's 2023 answers. sadc-2023's file has
+      18,301 answers for 2023 (as q65); sadc-2025's has none before 2025. In 2025, 3,370 of the
+      10,710 students answered it. The 2025 Data User's Guide asks the same question with the same
+      options (Q63, Appendix A) and doesn't mention the change. Trends in this item across 2023 and
+      2025 need sadc-2023's file for 2023.

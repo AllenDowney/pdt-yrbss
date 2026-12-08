@@ -10,7 +10,7 @@ publisher:
   short_name: CDC
   url: "https://www.cdc.gov/yrbs/index.html"
 url: "https://www.cdc.gov/yrbs/data/index.html"
-scope: "chosen for research on adolescent health behaviors: sadness and suicidal thoughts, fighting, alcohol and drug use, sexual activity, social media use and sleep, with demographics and the survey design variables, from the national surveys of 1991-2025"
+scope: "chosen for research on adolescent health behaviors: sadness and suicidal thoughts, fighting, bullying, alcohol and drug use, sexual activity, sexual and transgender identity, social media use and sleep, with demographics and the survey design variables, from the national surveys of 1991-2025"
 description: >-
   CDC's Youth Risk Behavior Survey (YRBS) of US high-school students, conducted every
   odd year since 1991. The combined datasets put every national survey (and many state
@@ -98,14 +98,18 @@ releases:
           Until they are published, pdt-yrbss takes the 2025 questions and dichotomous
           variables from the 2025 Data User's Guide (Appendix A), which documents the
           single-year national file: the combined file uses its question numbers, and for this
-          slice the combined file's labels and value labels match it. The descriptions of the
-          sample variables and the note on race4 and race7 are carried from the 2023 combined
-          guide, labeled as such on each page.
+          slice the combined file's labels and value labels match it, except that the 2025 SAS
+          programs leave blank the labels of sexual identity (q62), transgender (q63), sexid and
+          sexid2; those come from the guide or from sadc-2023's programs, labeled as such. The
+          descriptions of the sample variables and the notes on race4, race7 and sexid2 are
+          carried from the 2023 combined guide, labeled as such on each page.
           Compared with sadc-2023 (checked in the data, 2026-12-08): the rows for 1991-2023 are
           the same in number and weight, year by year, and so are the answers to every variable
-          in this slice, under their 2025 names; the records are renumbered; 2025 adds 10,710
-          records. Binge drinking (sadc-2023's q43 and qn43) isn't in the 2025 questionnaire,
-          and the 2025 file drops it for every year.
+          in this slice but one, under their 2025 names; the records are renumbered; 2025 adds
+          10,710 records. The exception is transgender (q63): blank in this file for 2023,
+          though sadc-2023 has 2023's answers, and blank for 7,340 of 2025's 10,710 students;
+          its link to sadc-2023's q65 says data_revised. Binge drinking (sadc-2023's q43 and qn43) isn't in
+          the 2025 questionnaire, and the 2025 file drops it for every year.
         sources: [sadc-2025-national]
         key: [record]
   - id: "sadc-2023"
