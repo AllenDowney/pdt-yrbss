@@ -13,22 +13,21 @@ Install the shared library, then load variables by name:
 pip install "publicdatatoolkit[data] @ git+https://github.com/AllenDowney/PublicDataToolkit@v0.6.0"
 ```
 
-Here there is no data release yet, so build the data from CDC's files in a clone of this repository (`make download`, then `make data`), and load from the clone:
-
 ```python
 from pdt import load
 result = load(
-    "path/to/pdt-yrbss",
+    "AllenDowney/pdt-yrbss",
     ["age", "sex"],
     table="national",
     waves=[2023, 2025],
     design=True,
+    version="data-2026-12-08",
 )
 result.data      # a pandas DataFrame
 print(result.report)
 ```
 
-`load` reads a clone only when it is fully built. If a release has no records or no data file, if a variable's codes changed since `make data`, or if the views are behind the records, it refuses and names the command to run (`make data` or `make views`). `allow_stale=True` reads what is there, with a warning.
+`load` downloads the files it needs from this repository's data release `data-2026-12-08` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
 
 Every frame includes the table's key (record).
 
