@@ -21,13 +21,13 @@ result = load(
     table="national",
     waves=[2023, 2025],
     design=True,
-    version="data-2026-12-08",
+    version="data-2026-12-08.1",
 )
 result.data      # a pandas DataFrame
 print(result.report)
 ```
 
-`load` downloads the files it needs from this repository's data release `data-2026-12-08` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
+`load` downloads the files it needs from this repository's data release `data-2026-12-08.1` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
 
 Every frame includes the table's key (record).
 
