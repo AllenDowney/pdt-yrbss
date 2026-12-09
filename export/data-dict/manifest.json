@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.5.0",
+ "pdt_version": "0.6.0",
  "inputs_sha256": "e4c09f23fec54139bf3ff15ed532fd72b779743b0506fef656b319cb72e494f2",
- "generator_sha256": "e73bca459ecfd068652bc6428d86c6571a8c24588a080045e6c3d1635ad26784",
+ "generator_sha256": "00e1b460f804366f5a143649f41dc252c47d20351d5ff8d08f040bb7899bcb3d",
  "dataset": "yrbss",
  "spec": "0.1.0",
  "files": [
